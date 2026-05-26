@@ -655,3 +655,932 @@ LEFT JOIN (
 ) AS [s] ON [r].[Id] = [s].[RehearsalId]
 WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Status] = 2 AND [r].[IsDeleted] = CAST(0 AS bit) AND [r].[StartTime] >= @windowStart AND [r].[StartTime] <= @windowEnd
 ORDER BY [r].[Id], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId]
+2026-05-26 13:42:07.523 +00:00 [INF] User profile is available. Using '/home/runner/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-26 13:42:08.122 +00:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 13:42:08.286 +00:00 [ERR] DatabaseSeeder: seed pipeline encountered an unrecoverable error.
+System.ArgumentException: Couldn't set postgresql://postgres:password@helium/heliumdb?sslmode (Parameter 'postgresql://postgres:password@helium/heliumdb?sslmode')
+ ---> System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
+   at Npgsql.NpgsqlConnectionStringBuilder.GeneratedActions(GeneratedAction action, String keyword, Object& value)
+   at Npgsql.NpgsqlConnectionStringBuilder.set_Item(String keyword, Object value)
+   --- End of inner exception stack trace ---
+   at Npgsql.NpgsqlConnectionStringBuilder.set_Item(String keyword, Object value)
+   at System.Data.Common.DbConnectionStringBuilder.set_ConnectionString(String value)
+   at Npgsql.NpgsqlConnectionStringBuilder..ctor(String connectionString)
+   at Npgsql.NpgsqlConnection.SetupDataSource()
+   at Npgsql.NpgsqlConnection.set_ConnectionString(String value)
+   at Npgsql.NpgsqlConnection..ctor(String connectionString)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlRelationalConnection.CreateDbConnection()
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.get_DbConnection()
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlHistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlMigrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 95
+2026-05-26 13:42:08.315 +00:00 [FTL] Theatre ERP API failed to start.
+System.ArgumentException: Couldn't set postgresql://postgres:password@helium/heliumdb?sslmode (Parameter 'postgresql://postgres:password@helium/heliumdb?sslmode')
+ ---> System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
+   at Npgsql.NpgsqlConnectionStringBuilder.GeneratedActions(GeneratedAction action, String keyword, Object& value)
+   at Npgsql.NpgsqlConnectionStringBuilder.set_Item(String keyword, Object value)
+   --- End of inner exception stack trace ---
+   at Npgsql.NpgsqlConnectionStringBuilder.set_Item(String keyword, Object value)
+   at System.Data.Common.DbConnectionStringBuilder.set_ConnectionString(String value)
+   at Npgsql.NpgsqlConnectionStringBuilder..ctor(String connectionString)
+   at Npgsql.NpgsqlConnection.SetupDataSource()
+   at Npgsql.NpgsqlConnection.set_ConnectionString(String value)
+   at Npgsql.NpgsqlConnection..ctor(String connectionString)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlRelationalConnection.CreateDbConnection()
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.get_DbConnection()
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlHistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlMigrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 95
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 110
+   at Program.<Main>$(String[] args) in /home/runner/workspace/src/TheatreERP.WebAPI/Program.cs:line 136
+2026-05-26 13:43:36.283 +00:00 [INF] User profile is available. Using '/home/runner/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-26 13:43:36.885 +00:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 13:43:37.219 +00:00 [ERR] Failed executing DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-05-26 13:43:37.239 +00:00 [INF] No migrations were found in assembly 'TheatreERP.Infrastructure'. A migration needs to be added before the database can be updated.
+2026-05-26 13:43:37.471 +00:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 13:43:37.488 +00:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 13:43:37.833 +00:00 [ERR] Failed executing DbCommand (32ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:43:37.851 +00:00 [ERR] An exception occurred while iterating over the results of a query for context type 'TheatreERP.Infrastructure.Data.TheatreDbContext'.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:43:37.859 +00:00 [ERR] DatabaseSeeder: seed pipeline encountered an unrecoverable error.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedIdentityRolesAsync(RoleManager`1 roleManager, ILogger logger) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 125
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 99
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:43:37.870 +00:00 [FTL] Theatre ERP API failed to start.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedIdentityRolesAsync(RoleManager`1 roleManager, ILogger logger) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 125
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 99
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 110
+   at Program.<Main>$(String[] args) in /home/runner/workspace/src/TheatreERP.WebAPI/Program.cs:line 161
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:45:31.547 +00:00 [INF] User profile is available. Using '/home/runner/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-26 13:45:32.145 +00:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 13:45:32.536 +00:00 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2026-05-26 13:45:32.549 +00:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 13:45:32.929 +00:00 [ERR] Failed executing DbCommand (24ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:45:32.946 +00:00 [ERR] An exception occurred while iterating over the results of a query for context type 'TheatreERP.Infrastructure.Data.TheatreDbContext'.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:45:32.962 +00:00 [ERR] DatabaseSeeder: seed pipeline encountered an unrecoverable error.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedIdentityRolesAsync(RoleManager`1 roleManager, ILogger logger) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 128
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 102
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:45:32.979 +00:00 [FTL] Theatre ERP API failed to start.
+Npgsql.PostgresException (0x80004005): 42P01: relation "Roles" does not exist
+
+POSITION: 72
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedIdentityRolesAsync(RoleManager`1 roleManager, ILogger logger) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 128
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 102
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in /home/runner/workspace/src/TheatreERP.Infrastructure/Data/Seed/DatabaseSeeder.cs:line 113
+   at Program.<Main>$(String[] args) in /home/runner/workspace/src/TheatreERP.WebAPI/Program.cs:line 161
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "Roles" does not exist
+    Position: 72
+    File: parse_relation.c
+    Line: 1452
+    Routine: parserOpenTable
+2026-05-26 13:47:29.821 +00:00 [INF] User profile is available. Using '/home/runner/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-05-26 13:47:30.474 +00:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 13:47:30.847 +00:00 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE IF EXISTS "__EFMigrationsHistory"
+2026-05-26 13:47:30.944 +00:00 [INF] Executed DbCommand (37ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2026-05-26 13:47:31.116 +00:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Repertoires" (
+    "Id" uuid NOT NULL,
+    "Title" character varying(300) NOT NULL,
+    "Composer" character varying(200),
+    "Genre" character varying(100) NOT NULL,
+    "ActCount" integer NOT NULL,
+    "ApproximateDurationMinutes" integer NOT NULL,
+    "Librettist" character varying(200),
+    "PremiereDate" date,
+    "IsActive" boolean NOT NULL DEFAULT TRUE,
+    "Notes" character varying(4000),
+    "CreatedAt" timestamp with time zone NOT NULL,
+    "UpdatedAt" timestamp with time zone,
+    "CreatedBy" text,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL DEFAULT FALSE,
+    CONSTRAINT "PK_Repertoires" PRIMARY KEY ("Id")
+);
+2026-05-26 13:47:31.187 +00:00 [INF] Executed DbCommand (71ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Roles" (
+    "Id" text NOT NULL,
+    "Name" character varying(256),
+    "NormalizedName" character varying(256),
+    "ConcurrencyStamp" text,
+    CONSTRAINT "PK_Roles" PRIMARY KEY ("Id")
+);
+2026-05-26 13:47:31.194 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Rooms" (
+    "Id" uuid NOT NULL,
+    "Name" character varying(200) NOT NULL,
+    "Location" character varying(300),
+    "Capacity" integer NOT NULL,
+    "Equipment" text,
+    "IsActive" boolean NOT NULL DEFAULT TRUE,
+    "Notes" character varying(2000),
+    "CreatedAt" timestamp with time zone NOT NULL,
+    "UpdatedAt" timestamp with time zone,
+    "CreatedBy" text,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL DEFAULT FALSE,
+    CONSTRAINT "PK_Rooms" PRIMARY KEY ("Id")
+);
+2026-05-26 13:47:31.201 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" text NOT NULL,
+    "FirstName" character varying(100) NOT NULL,
+    "LastName" character varying(100) NOT NULL,
+    "Role" integer NOT NULL,
+    "Specialisation" character varying(200),
+    "IsActive" boolean NOT NULL DEFAULT TRUE,
+    "CreatedAt" timestamp with time zone NOT NULL,
+    "UpdatedAt" timestamp with time zone,
+    "IsDeleted" boolean NOT NULL DEFAULT FALSE,
+    "IsFirstLogin" boolean NOT NULL DEFAULT TRUE,
+    "RefreshToken" character varying(500),
+    "RefreshTokenExpiresAt" timestamp with time zone,
+    "DeviceToken" text,
+    "UserName" character varying(256),
+    "NormalizedUserName" character varying(256),
+    "Email" character varying(256),
+    "NormalizedEmail" character varying(256),
+    "EmailConfirmed" boolean NOT NULL,
+    "PasswordHash" text,
+    "SecurityStamp" text,
+    "ConcurrencyStamp" text,
+    "PhoneNumber" text,
+    "PhoneNumberConfirmed" boolean NOT NULL,
+    "TwoFactorEnabled" boolean NOT NULL,
+    "LockoutEnd" timestamp with time zone,
+    "LockoutEnabled" boolean NOT NULL,
+    "AccessFailedCount" integer NOT NULL,
+    CONSTRAINT "PK_Users" PRIMARY KEY ("Id")
+);
+2026-05-26 13:47:31.208 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "RepertoireRoles" (
+    "Id" uuid NOT NULL,
+    "RoleName" character varying(200) NOT NULL,
+    "RoleType" character varying(100) NOT NULL,
+    "ImportanceTier" character varying(50) NOT NULL,
+    "Notes" character varying(1000),
+    "RepertoireId" uuid NOT NULL,
+    "CreatedAt" timestamp with time zone NOT NULL,
+    "UpdatedAt" timestamp with time zone,
+    "CreatedBy" text,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL DEFAULT FALSE,
+    CONSTRAINT "PK_RepertoireRoles" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_RepertoireRoles_Repertoires_RepertoireId" FOREIGN KEY ("RepertoireId") REFERENCES "Repertoires" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.215 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "RoleClaims" (
+    "Id" integer GENERATED BY DEFAULT AS IDENTITY,
+    "RoleId" text NOT NULL,
+    "ClaimType" text,
+    "ClaimValue" text,
+    CONSTRAINT "PK_RoleClaims" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_RoleClaims_Roles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "Roles" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.222 +00:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Rehearsals" (
+    "Id" uuid NOT NULL,
+    "Title" character varying(200) NOT NULL,
+    "StartTime" timestamp with time zone NOT NULL,
+    "EndTime" timestamp with time zone NOT NULL,
+    "Status" integer NOT NULL,
+    "RehearsalType" character varying(100) NOT NULL,
+    "Notes" character varying(4000),
+    "CancellationReason" character varying(1000),
+    "RoomId" uuid NOT NULL,
+    "RepertoireId" uuid NOT NULL,
+    "ConductorId" text NOT NULL,
+    "CreatedAt" timestamp with time zone NOT NULL,
+    "UpdatedAt" timestamp with time zone,
+    "CreatedBy" text,
+    "UpdatedBy" text,
+    "IsDeleted" boolean NOT NULL DEFAULT FALSE,
+    CONSTRAINT "PK_Rehearsals" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Rehearsals_Repertoires_RepertoireId" FOREIGN KEY ("RepertoireId") REFERENCES "Repertoires" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Rehearsals_Rooms_RoomId" FOREIGN KEY ("RoomId") REFERENCES "Rooms" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Rehearsals_Users_ConductorId" FOREIGN KEY ("ConductorId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+);
+2026-05-26 13:47:31.228 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserClaims" (
+    "Id" integer GENERATED BY DEFAULT AS IDENTITY,
+    "UserId" text NOT NULL,
+    "ClaimType" text,
+    "ClaimValue" text,
+    CONSTRAINT "PK_UserClaims" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_UserClaims_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.234 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserLogins" (
+    "LoginProvider" text NOT NULL,
+    "ProviderKey" text NOT NULL,
+    "ProviderDisplayName" text,
+    "UserId" text NOT NULL,
+    CONSTRAINT "PK_UserLogins" PRIMARY KEY ("LoginProvider", "ProviderKey"),
+    CONSTRAINT "FK_UserLogins_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.240 +00:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserRoles" (
+    "UserId" text NOT NULL,
+    "RoleId" text NOT NULL,
+    CONSTRAINT "PK_UserRoles" PRIMARY KEY ("UserId", "RoleId"),
+    CONSTRAINT "FK_UserRoles_Roles_RoleId" FOREIGN KEY ("RoleId") REFERENCES "Roles" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_UserRoles_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.246 +00:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserTokens" (
+    "UserId" text NOT NULL,
+    "LoginProvider" text NOT NULL,
+    "Name" text NOT NULL,
+    "Value" text,
+    CONSTRAINT "PK_UserTokens" PRIMARY KEY ("UserId", "LoginProvider", "Name"),
+    CONSTRAINT "FK_UserTokens_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-05-26 13:47:31.253 +00:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "RehearsalParticipants" (
+    "RehearsalId" uuid NOT NULL,
+    "UserId" text NOT NULL,
+    "RepertoireRoleId" uuid,
+    "Attended" boolean,
+    "Notes" character varying(1000),
+    "AddedAt" timestamp with time zone NOT NULL,
+    CONSTRAINT "PK_RehearsalParticipants" PRIMARY KEY ("RehearsalId", "UserId"),
+    CONSTRAINT "FK_RehearsalParticipants_Rehearsals_RehearsalId" FOREIGN KEY ("RehearsalId") REFERENCES "Rehearsals" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_RehearsalParticipants_RepertoireRoles_RepertoireRoleId" FOREIGN KEY ("RepertoireRoleId") REFERENCES "RepertoireRoles" ("Id") ON DELETE SET NULL,
+    CONSTRAINT "FK_RehearsalParticipants_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+);
+2026-05-26 13:47:31.256 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RehearsalParticipants_RepertoireRoleId" ON "RehearsalParticipants" ("RepertoireRoleId");
+2026-05-26 13:47:31.259 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RehearsalParticipants_UserId" ON "RehearsalParticipants" ("UserId");
+2026-05-26 13:47:31.262 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_ConductorId" ON "Rehearsals" ("ConductorId");
+2026-05-26 13:47:31.265 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_IsDeleted" ON "Rehearsals" ("IsDeleted");
+2026-05-26 13:47:31.268 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_RepertoireId" ON "Rehearsals" ("RepertoireId");
+2026-05-26 13:47:31.271 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_Room_TimeSlot" ON "Rehearsals" ("RoomId", "StartTime", "EndTime");
+2026-05-26 13:47:31.274 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_StartTime" ON "Rehearsals" ("StartTime");
+2026-05-26 13:47:31.277 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rehearsals_Status" ON "Rehearsals" ("Status");
+2026-05-26 13:47:31.280 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RepertoireRoles_RepertoireId" ON "RepertoireRoles" ("RepertoireId");
+2026-05-26 13:47:31.283 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Repertoires_Title_IsDeleted" ON "Repertoires" ("Title", "IsDeleted");
+2026-05-26 13:47:31.286 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RoleClaims_RoleId" ON "RoleClaims" ("RoleId");
+2026-05-26 13:47:31.290 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "RoleNameIndex" ON "Roles" ("NormalizedName");
+2026-05-26 13:47:31.293 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rooms_IsDeleted" ON "Rooms" ("IsDeleted");
+2026-05-26 13:47:31.308 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Rooms_Name" ON "Rooms" ("Name");
+2026-05-26 13:47:31.312 +00:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserClaims_UserId" ON "UserClaims" ("UserId");
+2026-05-26 13:47:31.323 +00:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserLogins_UserId" ON "UserLogins" ("UserId");
+2026-05-26 13:47:31.328 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserRoles_RoleId" ON "UserRoles" ("RoleId");
+2026-05-26 13:47:31.332 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "EmailIndex" ON "Users" ("NormalizedEmail");
+2026-05-26 13:47:31.336 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UserNameIndex" ON "Users" ("NormalizedUserName");
+2026-05-26 13:47:31.341 +00:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "UX_Users_Email" ON "Users" ("Email");
+2026-05-26 13:47:31.358 +00:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 13:47:31.675 +00:00 [INF] Executed DbCommand (12ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.706 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.845 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Roles" ("Id", "ConcurrencyStamp", "Name", "NormalizedName")
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-26 13:47:31.856 +00:00 [INF] DatabaseSeeder: Identity role 'Administrator' created.
+2026-05-26 13:47:31.858 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.860 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.867 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Roles" ("Id", "ConcurrencyStamp", "Name", "NormalizedName")
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-26 13:47:31.867 +00:00 [INF] DatabaseSeeder: Identity role 'Conductor' created.
+2026-05-26 13:47:31.869 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.870 +00:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.874 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Roles" ("Id", "ConcurrencyStamp", "Name", "NormalizedName")
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-26 13:47:31.874 +00:00 [INF] DatabaseSeeder: Identity role 'Director' created.
+2026-05-26 13:47:31.875 +00:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.876 +00:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.879 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Roles" ("Id", "ConcurrencyStamp", "Name", "NormalizedName")
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-26 13:47:31.880 +00:00 [INF] DatabaseSeeder: Identity role 'Artist' created.
+2026-05-26 13:47:31.881 +00:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.882 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-26 13:47:31.885 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Roles" ("Id", "ConcurrencyStamp", "Name", "NormalizedName")
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-26 13:47:31.886 +00:00 [INF] DatabaseSeeder: Identity role 'Staff' created.
+2026-05-26 13:47:31.921 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.072 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.078 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.193 +00:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Boolean), @p7='?', @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?', @p15='?' (DbType = Boolean), @p16='?', @p17='?' (DbType = DateTime), @p18='?' (DbType = Int32), @p19='?', @p20='?', @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime), @p23='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Id", "AccessFailedCount", "ConcurrencyStamp", "CreatedAt", "DeviceToken", "Email", "EmailConfirmed", "FirstName", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenExpiresAt", "Role", "SecurityStamp", "Specialisation", "TwoFactorEnabled", "UpdatedAt", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23)
+RETURNING "IsActive", "IsDeleted", "IsFirstLogin";
+2026-05-26 13:47:32.232 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.274 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."UserId", u."RoleId"
+FROM "UserRoles" AS u
+WHERE u."UserId" = @__p_0 AND u."RoleId" = @__p_1
+LIMIT 1
+2026-05-26 13:47:32.280 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.292 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.298 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.316 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p28='?', @p2='?' (DbType = Int32), @p3='?', @p29='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?', @p7='?' (DbType = Boolean), @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (DbType = Boolean), @p12='?', @p13='?' (DbType = Boolean), @p14='?' (DbType = DateTime), @p15='?', @p16='?', @p17='?', @p18='?', @p19='?' (DbType = Boolean), @p20='?', @p21='?' (DbType = DateTime), @p22='?' (DbType = Int32), @p23='?', @p24='?', @p25='?' (DbType = Boolean), @p26='?' (DbType = DateTime), @p27='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "UserRoles" ("RoleId", "UserId")
+VALUES (@p0, @p1);
+UPDATE "Users" SET "AccessFailedCount" = @p2, "ConcurrencyStamp" = @p3, "CreatedAt" = @p4, "DeviceToken" = @p5, "Email" = @p6, "EmailConfirmed" = @p7, "FirstName" = @p8, "IsActive" = @p9, "IsDeleted" = @p10, "IsFirstLogin" = @p11, "LastName" = @p12, "LockoutEnabled" = @p13, "LockoutEnd" = @p14, "NormalizedEmail" = @p15, "NormalizedUserName" = @p16, "PasswordHash" = @p17, "PhoneNumber" = @p18, "PhoneNumberConfirmed" = @p19, "RefreshToken" = @p20, "RefreshTokenExpiresAt" = @p21, "Role" = @p22, "SecurityStamp" = @p23, "Specialisation" = @p24, "TwoFactorEnabled" = @p25, "UpdatedAt" = @p26, "UserName" = @p27
+WHERE "Id" = @p28 AND "ConcurrencyStamp" = @p29;
+2026-05-26 13:47:32.320 +00:00 [INF] DatabaseSeeder: user 'admin@theatre-erp.com' created with role 'Administrator'.
+2026-05-26 13:47:32.321 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.381 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.384 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.390 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Boolean), @p7='?', @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?', @p15='?' (DbType = Boolean), @p16='?', @p17='?' (DbType = DateTime), @p18='?' (DbType = Int32), @p19='?', @p20='?', @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime), @p23='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Id", "AccessFailedCount", "ConcurrencyStamp", "CreatedAt", "DeviceToken", "Email", "EmailConfirmed", "FirstName", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenExpiresAt", "Role", "SecurityStamp", "Specialisation", "TwoFactorEnabled", "UpdatedAt", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23)
+RETURNING "IsActive", "IsDeleted", "IsFirstLogin";
+2026-05-26 13:47:32.392 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.397 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."UserId", u."RoleId"
+FROM "UserRoles" AS u
+WHERE u."UserId" = @__p_0 AND u."RoleId" = @__p_1
+LIMIT 1
+2026-05-26 13:47:32.398 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.400 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.402 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.404 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p28='?', @p2='?' (DbType = Int32), @p3='?', @p29='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?', @p7='?' (DbType = Boolean), @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (DbType = Boolean), @p12='?', @p13='?' (DbType = Boolean), @p14='?' (DbType = DateTime), @p15='?', @p16='?', @p17='?', @p18='?', @p19='?' (DbType = Boolean), @p20='?', @p21='?' (DbType = DateTime), @p22='?' (DbType = Int32), @p23='?', @p24='?', @p25='?' (DbType = Boolean), @p26='?' (DbType = DateTime), @p27='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "UserRoles" ("RoleId", "UserId")
+VALUES (@p0, @p1);
+UPDATE "Users" SET "AccessFailedCount" = @p2, "ConcurrencyStamp" = @p3, "CreatedAt" = @p4, "DeviceToken" = @p5, "Email" = @p6, "EmailConfirmed" = @p7, "FirstName" = @p8, "IsActive" = @p9, "IsDeleted" = @p10, "IsFirstLogin" = @p11, "LastName" = @p12, "LockoutEnabled" = @p13, "LockoutEnd" = @p14, "NormalizedEmail" = @p15, "NormalizedUserName" = @p16, "PasswordHash" = @p17, "PhoneNumber" = @p18, "PhoneNumberConfirmed" = @p19, "RefreshToken" = @p20, "RefreshTokenExpiresAt" = @p21, "Role" = @p22, "SecurityStamp" = @p23, "Specialisation" = @p24, "TwoFactorEnabled" = @p25, "UpdatedAt" = @p26, "UserName" = @p27
+WHERE "Id" = @p28 AND "ConcurrencyStamp" = @p29;
+2026-05-26 13:47:32.407 +00:00 [INF] DatabaseSeeder: user 'conductor@theatre-erp.com' created with role 'Conductor'.
+2026-05-26 13:47:32.409 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.516 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.519 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.523 +00:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Boolean), @p7='?', @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?', @p15='?' (DbType = Boolean), @p16='?', @p17='?' (DbType = DateTime), @p18='?' (DbType = Int32), @p19='?', @p20='?', @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime), @p23='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Id", "AccessFailedCount", "ConcurrencyStamp", "CreatedAt", "DeviceToken", "Email", "EmailConfirmed", "FirstName", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenExpiresAt", "Role", "SecurityStamp", "Specialisation", "TwoFactorEnabled", "UpdatedAt", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23)
+RETURNING "IsActive", "IsDeleted", "IsFirstLogin";
+2026-05-26 13:47:32.525 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.527 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."UserId", u."RoleId"
+FROM "UserRoles" AS u
+WHERE u."UserId" = @__p_0 AND u."RoleId" = @__p_1
+LIMIT 1
+2026-05-26 13:47:32.528 +00:00 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."ConcurrencyStamp", r."Name", r."NormalizedName"
+FROM "Roles" AS r
+WHERE r."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-26 13:47:32.531 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-26 13:47:32.533 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND u."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-26 13:47:32.535 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p28='?', @p2='?' (DbType = Int32), @p3='?', @p29='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?', @p7='?' (DbType = Boolean), @p8='?', @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (DbType = Boolean), @p12='?', @p13='?' (DbType = Boolean), @p14='?' (DbType = DateTime), @p15='?', @p16='?', @p17='?', @p18='?', @p19='?' (DbType = Boolean), @p20='?', @p21='?' (DbType = DateTime), @p22='?' (DbType = Int32), @p23='?', @p24='?', @p25='?' (DbType = Boolean), @p26='?' (DbType = DateTime), @p27='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "UserRoles" ("RoleId", "UserId")
+VALUES (@p0, @p1);
+UPDATE "Users" SET "AccessFailedCount" = @p2, "ConcurrencyStamp" = @p3, "CreatedAt" = @p4, "DeviceToken" = @p5, "Email" = @p6, "EmailConfirmed" = @p7, "FirstName" = @p8, "IsActive" = @p9, "IsDeleted" = @p10, "IsFirstLogin" = @p11, "LastName" = @p12, "LockoutEnabled" = @p13, "LockoutEnd" = @p14, "NormalizedEmail" = @p15, "NormalizedUserName" = @p16, "PasswordHash" = @p17, "PhoneNumber" = @p18, "PhoneNumberConfirmed" = @p19, "RefreshToken" = @p20, "RefreshTokenExpiresAt" = @p21, "Role" = @p22, "SecurityStamp" = @p23, "Specialisation" = @p24, "TwoFactorEnabled" = @p25, "UpdatedAt" = @p26, "UserName" = @p27
+WHERE "Id" = @p28 AND "ConcurrencyStamp" = @p29;
+2026-05-26 13:47:32.539 +00:00 [INF] DatabaseSeeder: user 'vocalist@theatre-erp.com' created with role 'Artist'.
+2026-05-26 13:47:32.564 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id"
+FROM "Rooms" AS r
+2026-05-26 13:47:32.637 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?', @p4='?', @p5='?', @p6='?', @p7='?', @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Guid), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime), @p13='?', @p14='?', @p15='?', @p16='?', @p17='?', @p18='?' (DbType = DateTime), @p19='?', @p20='?' (DbType = Guid), @p21='?' (DbType = Int32), @p22='?' (DbType = DateTime), @p23='?', @p24='?', @p25='?', @p26='?', @p27='?', @p28='?' (DbType = DateTime), @p29='?', @p30='?' (DbType = Guid), @p31='?' (DbType = Int32), @p32='?' (DbType = DateTime), @p33='?', @p34='?', @p35='?', @p36='?', @p37='?', @p38='?' (DbType = DateTime), @p39='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Rooms" ("Id", "Capacity", "CreatedAt", "CreatedBy", "Equipment", "Location", "Name", "Notes", "UpdatedAt", "UpdatedBy")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9)
+RETURNING "IsActive", "IsDeleted";
+INSERT INTO "Rooms" ("Id", "Capacity", "CreatedAt", "CreatedBy", "Equipment", "Location", "Name", "Notes", "UpdatedAt", "UpdatedBy")
+VALUES (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19)
+RETURNING "IsActive", "IsDeleted";
+INSERT INTO "Rooms" ("Id", "Capacity", "CreatedAt", "CreatedBy", "Equipment", "Location", "Name", "Notes", "UpdatedAt", "UpdatedBy")
+VALUES (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+RETURNING "IsActive", "IsDeleted";
+INSERT INTO "Rooms" ("Id", "Capacity", "CreatedAt", "CreatedBy", "Equipment", "Location", "Name", "Notes", "UpdatedAt", "UpdatedBy")
+VALUES (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39)
+RETURNING "IsActive", "IsDeleted";
+2026-05-26 13:47:32.644 +00:00 [INF] DatabaseSeeder: 4 room(s) seeded: Room 1, Room 2, Opera Studio, Main Stage.
+2026-05-26 13:47:32.658 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id"
+FROM "Repertoires" AS r
+2026-05-26 13:47:32.714 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?', @p4='?' (DbType = DateTime), @p5='?', @p6='?', @p7='?', @p8='?', @p9='?' (DbType = Date), @p10='?', @p11='?' (DbType = DateTime), @p12='?', @p13='?' (DbType = Guid), @p14='?' (DbType = Int32), @p15='?' (DbType = Int32), @p16='?', @p17='?' (DbType = DateTime), @p18='?', @p19='?', @p20='?', @p21='?', @p22='?' (DbType = Date), @p23='?', @p24='?' (DbType = DateTime), @p25='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Repertoires" ("Id", "ActCount", "ApproximateDurationMinutes", "Composer", "CreatedAt", "CreatedBy", "Genre", "Librettist", "Notes", "PremiereDate", "Title", "UpdatedAt", "UpdatedBy")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12)
+RETURNING "IsActive", "IsDeleted";
+INSERT INTO "Repertoires" ("Id", "ActCount", "ApproximateDurationMinutes", "Composer", "CreatedAt", "CreatedBy", "Genre", "Librettist", "Notes", "PremiereDate", "Title", "UpdatedAt", "UpdatedBy")
+VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25)
+RETURNING "IsActive", "IsDeleted";
+2026-05-26 13:47:32.721 +00:00 [INF] DatabaseSeeder: 2 repertoire(s) seeded: Koroğlu, Otello.
+2026-05-26 13:47:32.734 +00:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id"
+FROM "RepertoireRoles" AS r
+2026-05-26 13:47:32.787 +00:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?', @p5='?' (DbType = Guid), @p6='?', @p7='?', @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Guid), @p11='?' (DbType = DateTime), @p12='?', @p13='?', @p14='?', @p15='?' (DbType = Guid), @p16='?', @p17='?', @p18='?' (DbType = DateTime), @p19='?', @p20='?' (DbType = Guid), @p21='?' (DbType = DateTime), @p22='?', @p23='?', @p24='?', @p25='?' (DbType = Guid), @p26='?', @p27='?', @p28='?' (DbType = DateTime), @p29='?', @p30='?' (DbType = Guid), @p31='?' (DbType = DateTime), @p32='?', @p33='?', @p34='?', @p35='?' (DbType = Guid), @p36='?', @p37='?', @p38='?' (DbType = DateTime), @p39='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "RepertoireRoles" ("Id", "CreatedAt", "CreatedBy", "ImportanceTier", "Notes", "RepertoireId", "RoleName", "RoleType", "UpdatedAt", "UpdatedBy")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9)
+RETURNING "IsDeleted";
+INSERT INTO "RepertoireRoles" ("Id", "CreatedAt", "CreatedBy", "ImportanceTier", "Notes", "RepertoireId", "RoleName", "RoleType", "UpdatedAt", "UpdatedBy")
+VALUES (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19)
+RETURNING "IsDeleted";
+INSERT INTO "RepertoireRoles" ("Id", "CreatedAt", "CreatedBy", "ImportanceTier", "Notes", "RepertoireId", "RoleName", "RoleType", "UpdatedAt", "UpdatedBy")
+VALUES (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+RETURNING "IsDeleted";
+INSERT INTO "RepertoireRoles" ("Id", "CreatedAt", "CreatedBy", "ImportanceTier", "Notes", "RepertoireId", "RoleName", "RoleType", "UpdatedAt", "UpdatedBy")
+VALUES (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39)
+RETURNING "IsDeleted";
+2026-05-26 13:47:32.793 +00:00 [INF] DatabaseSeeder: 4 repertoire role(s) seeded: Nigar (Soprano), Həsən xan (Baritone), Otello (Dramatic Tenor), Desdemona (Soprano).
+2026-05-26 13:47:32.794 +00:00 [INF] DatabaseSeeder: seed pipeline completed successfully.
+2026-05-26 13:47:32.800 +00:00 [INF] Theatre ERP API initialised. Listening for requests.
+2026-05-26 13:47:32.814 +00:00 [INF] Creating key {310d6af4-dd04-4e3f-b1a7-a5bd4de9dcae} with creation date 2026-05-26 13:47:32Z, activation date 2026-05-26 13:47:32Z, and expiration date 2026-08-24 13:47:32Z.
+2026-05-26 13:47:32.820 +00:00 [WRN] No XML encryptor configured. Key {310d6af4-dd04-4e3f-b1a7-a5bd4de9dcae} may be persisted to storage in unencrypted form.
+2026-05-26 13:47:32.823 +00:00 [INF] Writing data to file '/home/runner/.aspnet/DataProtection-Keys/key-310d6af4-dd04-4e3f-b1a7-a5bd4de9dcae.xml'.
+2026-05-26 13:47:32.833 +00:00 [INF] RehearsalReminderWorker started. Polling every 15 minutes. Reminder window: 90–120 minutes before start.
+2026-05-26 13:47:32.905 +00:00 [INF] Now listening on: http://0.0.0.0:5000
+2026-05-26 13:47:32.906 +00:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 13:47:32.906 +00:00 [INF] Hosting environment: Development
+2026-05-26 13:47:32.907 +00:00 [INF] Content root path: /home/runner/workspace/src/TheatreERP.WebAPI
+2026-05-26 13:47:34.370 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/ - null null
+2026-05-26 13:47:34.414 +00:00 [INF] HTTP GET / responded 301 in 16.2111 ms
+2026-05-26 13:47:34.421 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/ - 301 0 null 52.4087ms
+2026-05-26 13:47:34.641 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.html - null null
+2026-05-26 13:47:34.707 +00:00 [INF] HTTP GET /index.html responded 200 in 64.6047 ms
+2026-05-26 13:47:34.708 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.html - 200 null text/html;charset=utf-8 67.1924ms
+2026-05-26 13:47:35.147 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2026-05-26 13:47:35.149 +00:00 [INF] HTTP GET / responded 301 in 1.2314 ms
+2026-05-26 13:47:35.150 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 301 0 null 2.2773ms
+2026-05-26 13:47:35.156 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.html - null null
+2026-05-26 13:47:35.164 +00:00 [INF] HTTP GET /index.html responded 200 in 2.2848 ms
+2026-05-26 13:47:35.166 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.html - 200 null text/html;charset=utf-8 9.9186ms
+2026-05-26 13:47:35.192 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui.css - null null
+2026-05-26 13:47:35.197 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.css - null null
+2026-05-26 13:47:35.198 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui-bundle.js - null null
+2026-05-26 13:47:35.198 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.js - null null
+2026-05-26 13:47:35.202 +00:00 [INF] HTTP GET /index.js responded 200 in 0.6003 ms
+2026-05-26 13:47:35.205 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.js - 200 null application/javascript;charset=utf-8 6.2669ms
+2026-05-26 13:47:35.207 +00:00 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A'
+2026-05-26 13:47:35.208 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui-standalone-preset.js - null null
+2026-05-26 13:47:35.210 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui.css - null null
+2026-05-26 13:47:35.213 +00:00 [INF] HTTP GET /index.css responded 200 in 13.4296 ms
+2026-05-26 13:47:35.215 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.css - 200 202 text/css 17.6723ms
+2026-05-26 13:47:35.223 +00:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2026-05-26 13:47:35.226 +00:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2026-05-26 13:47:35.227 +00:00 [INF] HTTP GET /swagger-ui-bundle.js responded 200 in 27.2603 ms
+2026-05-26 13:47:35.227 +00:00 [INF] HTTP GET /swagger-ui-standalone-preset.js responded 200 in 13.5444 ms
+2026-05-26 13:47:35.228 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui-standalone-preset.js - 200 230293 text/javascript 20.1474ms
+2026-05-26 13:47:35.229 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui-bundle.js - 200 1452753 text/javascript 30.6923ms
+2026-05-26 13:47:35.237 +00:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2026-05-26 13:47:35.237 +00:00 [INF] HTTP GET /swagger-ui.css responded 200 in 43.9064 ms
+2026-05-26 13:47:35.239 +00:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2026-05-26 13:47:35.239 +00:00 [INF] HTTP GET /swagger-ui.css responded 200 in 25.1841 ms
+2026-05-26 13:47:35.239 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui.css - 200 152034 text/css 47.3166ms
+2026-05-26 13:47:35.240 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui.css - 200 152034 text/css 29.679ms
+2026-05-26 13:47:35.612 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.css - null null
+2026-05-26 13:47:35.614 +00:00 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A'
+2026-05-26 13:47:35.620 +00:00 [INF] HTTP GET /index.css responded 200 in 7.1990 ms
+2026-05-26 13:47:35.621 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.css - 200 202 text/css 8.7821ms
+2026-05-26 13:47:35.633 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui-bundle.js - null null
+2026-05-26 13:47:35.640 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2026-05-26 13:47:35.643 +00:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2026-05-26 13:47:35.647 +00:00 [INF] HTTP GET /swagger-ui-bundle.js responded 200 in 13.5915 ms
+2026-05-26 13:47:35.650 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui-bundle.js - 200 1452753 text/javascript 17.068ms
+2026-05-26 13:47:35.655 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui-standalone-preset.js - null null
+2026-05-26 13:47:35.664 +00:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2026-05-26 13:47:35.668 +00:00 [INF] HTTP GET /swagger-ui-standalone-preset.js responded 200 in 8.7004 ms
+2026-05-26 13:47:35.669 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger-ui-standalone-preset.js - 200 230293 text/javascript 14.486ms
+2026-05-26 13:47:35.679 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.js - null null
+2026-05-26 13:47:35.679 +00:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/favicon-32x32.png - null null
+2026-05-26 13:47:35.687 +00:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2026-05-26 13:47:35.687 +00:00 [INF] HTTP GET /favicon-32x32.png responded 200 in 0.4598 ms
+2026-05-26 13:47:35.687 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/favicon-32x32.png - 200 628 image/png 8.0241ms
+2026-05-26 13:47:35.688 +00:00 [INF] HTTP GET /index.js responded 200 in 1.4415 ms
+2026-05-26 13:47:35.690 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.js - 200 null application/javascript;charset=utf-8 10.6252ms
+2026-05-26 13:47:35.851 +00:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 207.0721 ms
+2026-05-26 13:47:35.852 +00:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 211.3195ms
+2026-05-26 13:47:37.709 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger/v1/swagger.json - null null
+2026-05-26 13:47:37.765 +00:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 54.8470 ms
+2026-05-26 13:47:37.765 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 55.6465ms
+2026-05-26 13:48:03.067 +00:00 [INF] Executed DbCommand (4ms) [Parameters=[@__windowStart_0='?' (DbType = DateTime), @__windowEnd_1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CancellationReason", r."ConductorId", r."CreatedAt", r."CreatedBy", r."EndTime", r."IsDeleted", r."Notes", r."RehearsalType", r."RepertoireId", r."RoomId", r."StartTime", r."Status", r."Title", r."UpdatedAt", r."UpdatedBy", u0."Id", r1."Id", r3."Id", s."RehearsalId", s."UserId", s."AddedAt", s."Attended", s."Notes", s."RepertoireRoleId", s."Id", s."AccessFailedCount", s."ConcurrencyStamp", s."CreatedAt", s."DeviceToken", s."Email", s."EmailConfirmed", s."FirstName", s."IsActive", s."IsDeleted", s."IsFirstLogin", s."LastName", s."LockoutEnabled", s."LockoutEnd", s."NormalizedEmail", s."NormalizedUserName", s."PasswordHash", s."PhoneNumber", s."PhoneNumberConfirmed", s."RefreshToken", s."RefreshTokenExpiresAt", s."Role", s."SecurityStamp", s."Specialisation", s."TwoFactorEnabled", s."UpdatedAt", s."UserName", u0."AccessFailedCount", u0."ConcurrencyStamp", u0."CreatedAt", u0."DeviceToken", u0."Email", u0."EmailConfirmed", u0."FirstName", u0."IsActive", u0."IsDeleted", u0."IsFirstLogin", u0."LastName", u0."LockoutEnabled", u0."LockoutEnd", u0."NormalizedEmail", u0."NormalizedUserName", u0."PasswordHash", u0."PhoneNumber", u0."PhoneNumberConfirmed", u0."RefreshToken", u0."RefreshTokenExpiresAt", u0."Role", u0."SecurityStamp", u0."Specialisation", u0."TwoFactorEnabled", u0."UpdatedAt", u0."UserName", r1."Capacity", r1."CreatedAt", r1."CreatedBy", r1."Equipment", r1."IsActive", r1."IsDeleted", r1."Location", r1."Name", r1."Notes", r1."UpdatedAt", r1."UpdatedBy", r3."ActCount", r3."ApproximateDurationMinutes", r3."Composer", r3."CreatedAt", r3."CreatedBy", r3."Genre", r3."IsActive", r3."IsDeleted", r3."Librettist", r3."Notes", r3."PremiereDate", r3."Title", r3."UpdatedAt", r3."UpdatedBy"
+FROM "Rehearsals" AS r
+INNER JOIN (
+    SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted")
+) AS u0 ON r."ConductorId" = u0."Id"
+INNER JOIN (
+    SELECT r0."Id", r0."Capacity", r0."CreatedAt", r0."CreatedBy", r0."Equipment", r0."IsActive", r0."IsDeleted", r0."Location", r0."Name", r0."Notes", r0."UpdatedAt", r0."UpdatedBy"
+    FROM "Rooms" AS r0
+    WHERE NOT (r0."IsDeleted")
+) AS r1 ON r."RoomId" = r1."Id"
+INNER JOIN (
+    SELECT r2."Id", r2."ActCount", r2."ApproximateDurationMinutes", r2."Composer", r2."CreatedAt", r2."CreatedBy", r2."Genre", r2."IsActive", r2."IsDeleted", r2."Librettist", r2."Notes", r2."PremiereDate", r2."Title", r2."UpdatedAt", r2."UpdatedBy"
+    FROM "Repertoires" AS r2
+    WHERE NOT (r2."IsDeleted")
+) AS r3 ON r."RepertoireId" = r3."Id"
+LEFT JOIN (
+    SELECT r4."RehearsalId", r4."UserId", r4."AddedAt", r4."Attended", r4."Notes", r4."RepertoireRoleId", u2."Id", u2."AccessFailedCount", u2."ConcurrencyStamp", u2."CreatedAt", u2."DeviceToken", u2."Email", u2."EmailConfirmed", u2."FirstName", u2."IsActive", u2."IsDeleted", u2."IsFirstLogin", u2."LastName", u2."LockoutEnabled", u2."LockoutEnd", u2."NormalizedEmail", u2."NormalizedUserName", u2."PasswordHash", u2."PhoneNumber", u2."PhoneNumberConfirmed", u2."RefreshToken", u2."RefreshTokenExpiresAt", u2."Role", u2."SecurityStamp", u2."Specialisation", u2."TwoFactorEnabled", u2."UpdatedAt", u2."UserName"
+    FROM "RehearsalParticipants" AS r4
+    INNER JOIN (
+        SELECT u1."Id", u1."AccessFailedCount", u1."ConcurrencyStamp", u1."CreatedAt", u1."DeviceToken", u1."Email", u1."EmailConfirmed", u1."FirstName", u1."IsActive", u1."IsDeleted", u1."IsFirstLogin", u1."LastName", u1."LockoutEnabled", u1."LockoutEnd", u1."NormalizedEmail", u1."NormalizedUserName", u1."PasswordHash", u1."PhoneNumber", u1."PhoneNumberConfirmed", u1."RefreshToken", u1."RefreshTokenExpiresAt", u1."Role", u1."SecurityStamp", u1."Specialisation", u1."TwoFactorEnabled", u1."UpdatedAt", u1."UserName"
+        FROM "Users" AS u1
+        WHERE NOT (u1."IsDeleted")
+    ) AS u2 ON r4."UserId" = u2."Id"
+) AS s ON r."Id" = s."RehearsalId"
+WHERE NOT (r."IsDeleted") AND r."Status" = 2 AND NOT (r."IsDeleted") AND r."StartTime" >= @__windowStart_0 AND r."StartTime" <= @__windowEnd_1
+ORDER BY r."Id", u0."Id", r1."Id", r3."Id", s."RehearsalId", s."UserId"

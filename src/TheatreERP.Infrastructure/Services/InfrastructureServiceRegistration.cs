@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 using TheatreERP.Application.Common.Interfaces;
 using TheatreERP.Domain.Entities;
 using TheatreERP.Domain.Interfaces;
@@ -30,15 +31,15 @@ public static class InfrastructureServiceRegistration
     {
         // ── Database ──────────────────────────────────────────────────────────
         services.AddDbContext<TheatreDbContext>(options =>
-            options.UseSqlServer(
+            options.UseNpgsql(
                 configuration.GetConnectionString("DefaultConnection"),
-                sql =>
+                npgsql =>
                 {
-                    sql.MigrationsAssembly(typeof(TheatreDbContext).Assembly.FullName);
-                    sql.EnableRetryOnFailure(
-                        maxRetryCount:       5,
-                        maxRetryDelay:       TimeSpan.FromSeconds(30),
-                        errorNumbersToAdd:   null);
+                    npgsql.MigrationsAssembly(typeof(TheatreDbContext).Assembly.FullName);
+                    npgsql.EnableRetryOnFailure(
+                        maxRetryCount: 5,
+                        maxRetryDelay: TimeSpan.FromSeconds(30),
+                        errorCodesToAdd: null);
                 }));
 
         // ── ASP.NET Core Identity ─────────────────────────────────────────────

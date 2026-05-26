@@ -9,8 +9,10 @@ namespace TheatreERP.Application.Features.Auth.Commands;
 // ═════════════════════════════════════════════════════════════════════════════
 // LOGIN
 // NOTE: The handler returns object because the response is polymorphic:
-//   - FirstLoginResponse  when IsFirstLogin == true  (no tokens)
+//   - FirstLoginResponse  when IsFirstLogin == true  (no tokens issued)
 //   - TokenResponse       when IsFirstLogin == false (full JWT pair)
+// The IsFirstLogin gate lives in IAuthService.LoginAsync so that it is
+// enforced even if someone bypasses the MediatR pipeline.
 // ═════════════════════════════════════════════════════════════════════════════
 
 /// <summary>
@@ -27,13 +29,15 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, ApiRespo
 
     public async Task<ApiResponse<object>> Handle(LoginCommand command, CancellationToken ct)
     {
+        // AuthService.LoginAsync enforces the IsFirstLogin gate:
+        //   • IsFirstLogin == true  → returns FirstLoginResponse (MustChangePassword = true, no JWT)
+        //   • IsFirstLogin == false → returns TokenResponse with full JWT + refresh pair
         var result = await _authService.LoginAsync(command.Request, ct);
 
-        // Determine the correct message based on what was returned.
-        if (result is FirstLoginResponse firstLogin)
+        if (result is FirstLoginResponse)
         {
             return ApiResponse<object>.Success(
-                firstLogin,
+                result,
                 "First login detected. Password change required before access is granted.");
         }
 
@@ -61,8 +65,9 @@ public sealed class LoginCommandValidator : AbstractValidator<LoginCommand>
 // ═════════════════════════════════════════════════════════════════════════════
 
 /// <summary>
-/// Verifies the temporary password, replaces it, clears <c>IsFirstLogin</c>,
-/// and returns a full JWT pair so the user enters the application immediately.
+/// Verifies the temporary password, replaces it with the caller's chosen password,
+/// clears <c>IsFirstLogin</c>, and returns a full JWT pair so the user enters the
+/// application immediately without a second login call.
 /// </summary>
 public record ChangeDefaultPasswordCommand(ChangeDefaultPasswordRequest Request)
     : IRequest<ApiResponse<TokenResponse>>;
@@ -78,7 +83,13 @@ public sealed class ChangeDefaultPasswordCommandHandler
     public async Task<ApiResponse<TokenResponse>> Handle(
         ChangeDefaultPasswordCommand command, CancellationToken ct)
     {
+        // AuthService.ChangeDefaultPasswordAsync:
+        //   1. Verifies CurrentPassword via UserManager.CheckPasswordAsync
+        //   2. Calls UserManager.ChangePasswordAsync (enforces Identity password policy)
+        //   3. Sets user.IsFirstLogin = false and persists via UserManager.UpdateAsync
+        //   4. Returns a full TokenResponse so the client can proceed immediately
         var result = await _authService.ChangeDefaultPasswordAsync(command.Request, ct);
+
         return ApiResponse<TokenResponse>.Success(
             result,
             "Password changed successfully. You are now logged in.");
@@ -148,7 +159,7 @@ public sealed class RefreshTokenCommandValidator : AbstractValidator<RefreshToke
 // LOGOUT
 // ═════════════════════════════════════════════════════════════════════════════
 
-/// <summary>Invalidates the caller's refresh token.</summary>
+/// <summary>Invalidates the caller's refresh token, ending the session server-side.</summary>
 public record LogoutCommand(string UserId) : IRequest<ApiResponse>;
 
 public sealed class LogoutCommandHandler : IRequestHandler<LogoutCommand, ApiResponse>

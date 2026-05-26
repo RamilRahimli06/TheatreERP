@@ -68,7 +68,7 @@ public sealed class RoomConfiguration : IEntityTypeConfiguration<Room>
             .IsRequired();
 
         b.Property(r => r.Equipment)
-            .HasColumnType("nvarchar(max)");
+            .HasColumnType("text");
 
         b.Property(r => r.IsActive)
             .HasDefaultValue(true);

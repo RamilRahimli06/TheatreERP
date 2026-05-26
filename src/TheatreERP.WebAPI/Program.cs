@@ -22,6 +22,38 @@ try
 
     var builder = WebApplication.CreateBuilder(args);
 
+    // Override connection string from DATABASE_URL environment variable if present.
+    // Replit supplies a URI (postgresql://user:pass@host/db?sslmode=…);
+    // Npgsql requires a key=value string, so we parse the URI manually.
+    var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+    if (!string.IsNullOrEmpty(databaseUrl))
+    {
+        try
+        {
+            var uri      = new Uri(databaseUrl);
+            var userInfo = uri.UserInfo.Split(':', 2);
+            var host     = uri.Host;
+            var port     = uri.Port > 0 ? uri.Port : 5432;
+            var database = uri.AbsolutePath.TrimStart('/');
+            var username = Uri.UnescapeDataString(userInfo[0]);
+            var password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : string.Empty;
+
+            // Replit's internal DB connections don't require SSL; disable to avoid cert errors.
+            var connStr = $"Host={host};Port={port};Database={database};" +
+                          $"Username={username};Password={password};" +
+                          "SSL Mode=Disable";
+
+            builder.Configuration["ConnectionStrings:DefaultConnection"] = connStr;
+
+            Log.Information("Parsed DATABASE_URL → Host={Host} Database={Database}", host, database);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Could not parse DATABASE_URL as URI; using value as-is.");
+            builder.Configuration["ConnectionStrings:DefaultConnection"] = databaseUrl;
+        }
+    }
+
     builder.Host.UseSerilog((ctx, services, config) =>
         config
             .ReadFrom.Configuration(ctx.Configuration)
@@ -101,10 +133,12 @@ try
     builder.Services.AddHostedService<RehearsalReminderWorker>();
     builder.Services.AddHealthChecks();
 
+    // Bind to 0.0.0.0:5000 for Replit preview
+    builder.WebHost.UseUrls("http://0.0.0.0:5000");
+
     var app = builder.Build();
 
     app.UseGlobalExceptionHandler();
-    app.UseHttpsRedirection();
 
     app.UseSerilogRequestLogging(opts =>
     {

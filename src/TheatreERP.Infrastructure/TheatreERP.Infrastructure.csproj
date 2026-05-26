@@ -11,12 +11,12 @@
   <ItemGroup>
     <!-- Authentication & Identity -->
     <PackageReference Include="FirebaseAdmin"                                          Version="3.1.0"  />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"         Version="10.0.8" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"     Version="10.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"         Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"     Version="9.0.5" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Core"                     Version="1.2.0"  />
     <!-- Database -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer"               Version="10.0.8" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools"                   Version="10.0.8"
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"                 Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools"                   Version="9.0.5"
                       PrivateAssets="all"
                       IncludeAssets="runtime; build; native; contentfiles; analyzers" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt"                       Version="8.4.0"  />

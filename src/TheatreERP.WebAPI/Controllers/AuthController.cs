@@ -19,7 +19,7 @@ namespace TheatreERP.WebAPI.Controllers;
 /// <para>First-login workflow:</para>
 /// <list type="number">
 ///   <item>Admin creates account via <c>POST /api/users</c> with a temporary password.</item>
-///   <item>User calls <c>POST /api/auth/login</c> → receives <c>MustChangePassword: true</c>, no JWT.</item>
+///   <item>User calls <c>POST /api/auth/login</c> → receives <c>{ mustChangePassword: true }</c>, no JWT.</item>
 ///   <item>User calls <c>POST /api/auth/change-default-password</c> → receives full JWT pair.</item>
 ///   <item>All subsequent logins follow the normal <c>POST /api/auth/login</c> → JWT flow.</item>
 /// </list>
@@ -39,7 +39,7 @@ public sealed class AuthController : BaseApiController
     /// <remarks>
     /// <b>First-login behaviour:</b> When a user logs in for the first time
     /// using their administrator-assigned temporary password, no JWT is issued.
-    /// The response payload will contain <c>{ "mustChangePassword": true }</c>.
+    /// The response payload will contain <c>{ "mustChangePassword": true, "message": "..." }</c>.
     /// The client must redirect the user to the change-password screen and call
     /// <c>POST /api/auth/change-default-password</c> before any protected
     /// resources can be accessed.

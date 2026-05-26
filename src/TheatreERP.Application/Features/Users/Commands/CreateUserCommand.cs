@@ -78,7 +78,7 @@ public sealed class CreateUserCommandHandler
         {
             var errors = createResult.Errors
                 .ToDictionary(e => e.Code, e => new[] { e.Description });
-            throw new ValidationException(errors);
+            throw new TheatreERP.Domain.Exceptions.ValidationException(errors);
         }
 
         // ── Assign the matching ASP.NET Core Identity role ─────────────────────
@@ -87,9 +87,8 @@ public sealed class CreateUserCommandHandler
         if (!roleResult.Succeeded)
         {
             // The user was created; the role assignment failed.
-            // Log a warning and continue – the account is usable but may lack
-            // policy-based permissions until fixed by the administrator.
-            // In a real production system you would roll back or raise an alert.
+            // Raise an error – the account exists but would lack policy-based
+            // permissions, which is worse than a hard failure for the admin.
             var roleErrors = string.Join(", ",
                 roleResult.Errors.Select(e => e.Description));
 

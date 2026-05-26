@@ -29,7 +29,7 @@ public sealed class UsersController : BaseApiController
     /// Creates a new staff account with a temporary password.
     /// </summary>
     /// <remarks>
-    /// Restricted to <c>Administrator</c> role only.
+    /// Restricted to the <c>Administrator</c> role only.
     ///
     /// The created account will have <c>IsFirstLogin = true</c> enforced
     /// server-side regardless of any client input.
@@ -111,13 +111,13 @@ public sealed class UsersController : BaseApiController
     /// </summary>
     /// <remarks>
     /// Designed to populate the role-selection dropdown in the user creation form.
-    /// The Administrator role is excluded from the list because additional admin
+    /// The <c>Administrator</c> role is excluded from the list because additional admin
     /// accounts cannot be created via the API.
     ///
     /// Each item contains:
     /// <list type="bullet">
-    ///   <item><c>value</c> – integer enum value sent back in POST requests.</item>
-    ///   <item><c>name</c> – raw enum name used in role policies.</item>
+    ///   <item><c>value</c>       – integer enum value sent back in POST requests.</item>
+    ///   <item><c>name</c>        – raw enum name used in role policies.</item>
     ///   <item><c>displayName</c> – human-readable label for the UI.</item>
     /// </list>
     /// </remarks>
@@ -153,10 +153,10 @@ public sealed class UsersController : BaseApiController
     /// Response shape:
     /// <code>
     /// {
-    ///   "Conductors":         [ { "id": "...", "fullName": "...", ... } ],
-    ///   "Directors":          [ ... ],
+    ///   "Conductors":          [ { "id": "...", "fullName": "...", ... } ],
+    ///   "Directors":           [ ... ],
     ///   "Artists / Vocalists": [ ... ],
-    ///   "Administrative Staff": [ ... ]
+    ///   "Administrative Staff":[ ... ]
     /// }
     /// </code>
     /// </remarks>
@@ -176,7 +176,7 @@ public sealed class UsersController : BaseApiController
 
     /// <summary>
     /// Returns a UI-friendly display name for each role.
-    /// Kept here because it is presentation concern, not domain logic.
+    /// Kept in the presentation layer because it is purely a display concern.
     /// </summary>
     private static string ToDisplayName(UserRole role) => role switch
     {

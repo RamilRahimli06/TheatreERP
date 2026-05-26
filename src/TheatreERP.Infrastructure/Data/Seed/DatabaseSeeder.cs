@@ -91,8 +91,19 @@ public static class DatabaseSeeder
 
         try
         {
-            // Apply any pending migrations before seeding.
-            await db.Database.MigrateAsync();
+            // Drop __EFMigrationsHistory if present from a previous MigrateAsync call.
+            // It is a regular user table that fools EnsureCreatedAsync into thinking
+            // the database is already fully initialised, causing it to skip schema
+            // creation even though no application tables exist yet.
+            // This table is unused because we use EnsureCreatedAsync instead of
+            // MigrateAsync, so removing it is safe.
+            await db.Database.ExecuteSqlRawAsync(
+                "DROP TABLE IF EXISTS \"__EFMigrationsHistory\"");
+
+            // Create the full schema from the current EF model if it doesn't already
+            // exist. This is idempotent: if the application tables are already present
+            // it returns false and makes no changes.
+            await db.Database.EnsureCreatedAsync();
 
             logger.LogInformation("DatabaseSeeder: starting seed pipeline.");
 

@@ -18,10 +18,10 @@ namespace TheatreERP.Application.Features.Users.Queries;
 /// Password hashes are never included in the DTO.
 /// </summary>
 public record GetUsersQuery(
-    int     PageNumber   = 1,
-    int     PageSize     = 20,
-    string? Search       = null,
-    UserRole? RoleFilter = null
+    int       PageNumber   = 1,
+    int       PageSize     = 20,
+    string?   Search       = null,
+    UserRole? RoleFilter   = null
 ) : IRequest<ApiResponse<PagedResponse<AdminUserDto>>>;
 
 public sealed class GetUsersQueryHandler
@@ -39,16 +39,13 @@ public sealed class GetUsersQueryHandler
     public async Task<ApiResponse<PagedResponse<AdminUserDto>>> Handle(
         GetUsersQuery query, CancellationToken ct)
     {
-        // Start from the IQueryable exposed by UserManager.
         var usersQuery = _userManager.Users
             .AsNoTracking()
             .Where(u => !u.IsDeleted);
 
-        // Optional role filter
         if (query.RoleFilter.HasValue)
             usersQuery = usersQuery.Where(u => u.Role == query.RoleFilter.Value);
 
-        // Optional search across name and email
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var searchLower = query.Search.Trim().ToLower();
@@ -87,9 +84,19 @@ public sealed class GetUsersQueryHandler
 /// in the rehearsal scheduling form (e.g. "Conductors", "Artists").
 ///
 /// <para>
-/// Only users with <c>IsActive == true</c> are included because inactive
-/// staff cannot participate in rehearsals.
+/// Only users with <c>IsActive == true</c> and <c>IsDeleted == false</c> are included
+/// because inactive staff cannot participate in rehearsals.
 /// </para>
+///
+/// <para>Response shape:</para>
+/// <code>
+/// {
+///   "Conductors":            [ { "id": "...", "fullName": "...", ... } ],
+///   "Directors":             [ ... ],
+///   "Artists / Vocalists":   [ ... ],
+///   "Administrative Staff":  [ ... ]
+/// }
+/// </code>
 /// </summary>
 public record GetUsersGroupedByRoleQuery
     : IRequest<ApiResponse<Dictionary<string, List<UserDto>>>>;
@@ -118,7 +125,7 @@ public sealed class GetUsersGroupedByRoleQueryHandler
             .ToListAsync(ct);
 
         // Group by the domain UserRole enum and produce a dictionary whose
-        // keys are human-readable plural role names.
+        // keys are human-readable plural group labels suitable for UI headings.
         var grouped = allUsers
             .GroupBy(u => u.Role)
             .OrderBy(g => (int)g.Key)

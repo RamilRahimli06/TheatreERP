@@ -18,12 +18,6 @@ public interface IAuthService
     Task<object> LoginAsync(LoginRequest request, CancellationToken ct = default);
 
     /// <summary>
-    /// Creates a new user account (admin-only operation in the UI).
-    /// Returns a UserDto with the newly created user information.
-    /// </summary>
-    Task<UserDto> RegisterAsync(RegisterRequest request, CancellationToken ct = default);
-
-    /// <summary>
     /// Verifies the current temporary password, replaces it with the new one,
     /// and sets <c>IsFirstLogin = false</c>. Returns a full token pair on success
     /// so the user lands immediately in the app after their first password change.

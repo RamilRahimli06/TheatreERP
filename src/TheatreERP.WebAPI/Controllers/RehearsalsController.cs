@@ -38,11 +38,11 @@ public sealed class RehearsalsController : BaseApiController
     [HttpGet]
     [ProducesResponseType(typeof(ApiResponse<PagedResponse<RehearsalSummaryDto>>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRehearsals(
-        [FromQuery] int             pageNumber  = 1,
-        [FromQuery] int             pageSize    = 20,
-        [FromQuery] string?         search      = null,
-        [FromQuery] RehearsalStatus? status     = null,
-        [FromQuery] string?         conductorId = null,
+        [FromQuery] int              pageNumber  = 1,
+        [FromQuery] int              pageSize    = 20,
+        [FromQuery] string?          search      = null,
+        [FromQuery] RehearsalStatus? status      = null,
+        [FromQuery] string?          conductorId = null,
         CancellationToken ct = default)
     {
         var query = new GetRehearsalsQuery(
@@ -100,6 +100,53 @@ public sealed class RehearsalsController : BaseApiController
     {
         var result = await Mediator.Send(new GetMyRehearsalsQuery(_currentUser.UserId!), ct);
         return Ok(result);
+    }
+
+    // ── GET /api/rehearsals/time-slots ────────────────────────────────────────
+
+    /// <summary>
+    /// Returns the standard theatre rehearsal time blocks.
+    /// </summary>
+    /// <remarks>
+    /// This endpoint exists to prevent front-end users from entering arbitrary
+    /// times and causing scheduling ambiguities. The returned time blocks
+    /// represent the officially approved rehearsal windows for this theatre.
+    ///
+    /// Each block is:
+    /// <list type="bullet">
+    ///   <item><c>label</c>     – display string shown in the time-picker dropdown.</item>
+    ///   <item><c>startTime</c> – HH:mm string (24-hour) for the block start.</item>
+    ///   <item><c>endTime</c>   – HH:mm string (24-hour) for the block end.</item>
+    /// </list>
+    ///
+    /// Front-end implementations should use <c>startTime</c> and <c>endTime</c>
+    /// to construct full <c>DateTime</c> values when submitting a
+    /// <c>CreateRehearsalRequest</c>.
+    /// </remarks>
+    /// <response code="200">List of standard time blocks returned.</response>
+    [HttpGet("time-slots")]
+    [Authorize]
+    [ProducesResponseType(
+        typeof(ApiResponse<IEnumerable<TimeSlotDto>>),
+        StatusCodes.Status200OK)]
+    public IActionResult GetTimeSlots()
+    {
+        // Six standard rehearsal windows approved by theatre management.
+        // Stored as a compile-time constant list – never mutated at runtime
+        // and requires no database round-trip.
+        var timeSlots = new List<TimeSlotDto>
+        {
+            new(Label: "Morning Session A",   StartTime: "10:00", EndTime: "11:30"),
+            new(Label: "Morning Session B",   StartTime: "12:00", EndTime: "13:30"),
+            new(Label: "Afternoon Session A", StartTime: "14:00", EndTime: "15:30"),
+            new(Label: "Afternoon Session B", StartTime: "16:00", EndTime: "17:30"),
+            new(Label: "Evening Session A",   StartTime: "18:00", EndTime: "19:30"),
+            new(Label: "Evening Session B",   StartTime: "20:00", EndTime: "21:30"),
+        };
+
+        return Ok(ApiResponse<IEnumerable<TimeSlotDto>>.Success(
+            timeSlots,
+            $"{timeSlots.Count} standard rehearsal time block(s) returned."));
     }
 
     // ── POST /api/rehearsals ──────────────────────────────────────────────────
@@ -206,7 +253,7 @@ public sealed class RehearsalsController : BaseApiController
         return Ok(result);
     }
 
-    // ── PUT /api/rehearsals/{id}/cancel ──────────────────────────────────────
+    // ── PUT /api/rehearsals/{id}/cancel ───────────────────────────────────────
 
     /// <summary>Cancels a rehearsal that has not yet been completed.</summary>
     /// <param name="id">Rehearsal GUID.</param>
@@ -223,7 +270,8 @@ public sealed class RehearsalsController : BaseApiController
         [FromBody] CancelRehearsalRequest request,
         CancellationToken ct)
     {
-        var result = await Mediator.Send(new CancelRehearsalCommand(id, request.CancellationReason), ct);
+        var result = await Mediator.Send(
+            new CancelRehearsalCommand(id, request.CancellationReason), ct);
         return Ok(result);
     }
 
@@ -258,7 +306,7 @@ public sealed class RehearsalsController : BaseApiController
         [FromBody] RecordAttendanceRequest request,
         CancellationToken ct)
     {
-        // Ensure route id is used even if caller forgot to set it in body
+        // Ensure the route id is authoritative even if the caller forgot to set it in the body.
         var safeRequest = request with { RehearsalId = id };
         var result = await Mediator.Send(new RecordAttendanceCommand(safeRequest), ct);
         return Ok(result);
@@ -281,15 +329,9 @@ public sealed class RehearsalsController : BaseApiController
     /// Optional end of the export window (UTC).
     /// When omitted all future rehearsals are included.
     /// </param>
-    /// <param name="repertoireId">
-    /// Optional: restrict the export to one production.
-    /// </param>
-    /// <param name="roomId">
-    /// Optional: restrict the export to one room.
-    /// </param>
-    /// <response code="200">
-    /// PDF file returned as <c>application/pdf</c> attachment.
-    /// </response>
+    /// <param name="repertoireId">Optional: restrict the export to one production.</param>
+    /// <param name="roomId">Optional: restrict the export to one room.</param>
+    /// <response code="200">PDF file returned as <c>application/pdf</c> attachment.</response>
     /// <response code="401">Not authenticated.</response>
     [HttpGet("export/pdf")]
     [Authorize(Policy = "ConductorOrAbove")]
@@ -306,10 +348,7 @@ public sealed class RehearsalsController : BaseApiController
         var pdfBytes = await Mediator.Send(
             new ExportRehearsalsPdfQuery(startDate, endDate, repertoireId, roomId), ct);
 
-        // Build a descriptive filename that reflects the chosen date window.
-        var filename = BuildFilename(startDate, endDate);
-
-        return File(pdfBytes, "application/pdf", filename);
+        return File(pdfBytes, "application/pdf", BuildFilename(startDate, endDate));
     }
 
     // ── Private helper ────────────────────────────────────────────────────────
@@ -318,63 +357,12 @@ public sealed class RehearsalsController : BaseApiController
     {
         var datePart = (start, end) switch
         {
-            (not null, not null) =>
-                $"_{start.Value:yyyyMMdd}-{end.Value:yyyyMMdd}",
-            (not null, null) =>
-                $"_from_{start.Value:yyyyMMdd}",
-            (null, not null) =>
-                $"_to_{end.Value:yyyyMMdd}",
-            _ =>
-                $"_{DateTime.UtcNow:yyyyMMdd}"
+            (not null, not null) => $"_{start.Value:yyyyMMdd}-{end.Value:yyyyMMdd}",
+            (not null, null)     => $"_from_{start.Value:yyyyMMdd}",
+            (null,     not null) => $"_to_{end.Value:yyyyMMdd}",
+            _                    => $"_{DateTime.UtcNow:yyyyMMdd}"
         };
 
         return $"RehearsalSchedule{datePart}.pdf";
-    }
-
-    // ── GET /api/rehearsals/time-slots ────────────────────────────────────────
-
-    /// <summary>
-    /// Returns the standard theatre rehearsal time blocks.
-    /// </summary>
-    /// <remarks>
-    /// This endpoint exists to prevent front-end users from entering arbitrary
-    /// times and causing scheduling ambiguities. The returned time blocks
-    /// represent the officially approved rehearsal windows for this theatre.
-    ///
-    /// Each block is:
-    /// <list type="bullet">
-    ///   <item><c>label</c>   – display string shown in the time-picker dropdown.</item>
-    ///   <item><c>startTime</c> – HH:mm string (24-hour) for the block start.</item>
-    ///   <item><c>endTime</c>   – HH:mm string (24-hour) for the block end.</item>
-    /// </list>
-    ///
-    /// Front-end implementations should use <c>startTime</c> and <c>endTime</c>
-    /// to construct full <c>DateTime</c> values when submitting a
-    /// <c>CreateRehearsalRequest</c>.
-    /// </remarks>
-    /// <response code="200">List of standard time blocks returned.</response>
-    [HttpGet("time-slots")]
-    [Authorize]
-    [ProducesResponseType(
-        typeof(ApiResponse<IEnumerable<TimeSlotDto>>),
-        StatusCodes.Status200OK)]
-    public IActionResult GetTimeSlots()
-    {
-        // These are the six standard rehearsal windows approved by theatre management.
-        // Stored as a compile-time constant list so they are never accidentally
-        // mutated at runtime and require no database round-trip.
-        var timeSlots = new List<TimeSlotDto>
-        {
-            new(Label: "Morning Session A",    StartTime: "10:00", EndTime: "11:30"),
-            new(Label: "Morning Session B",    StartTime: "12:00", EndTime: "13:30"),
-            new(Label: "Afternoon Session A",  StartTime: "14:00", EndTime: "15:30"),
-            new(Label: "Afternoon Session B",  StartTime: "16:00", EndTime: "17:30"),
-            new(Label: "Evening Session A",    StartTime: "18:00", EndTime: "19:30"),
-            new(Label: "Evening Session B",    StartTime: "20:00", EndTime: "21:30"),
-        };
-
-        return Ok(ApiResponse<IEnumerable<TimeSlotDto>>.Success(
-            timeSlots,
-            $"{timeSlots.Count} standard rehearsal time block(s) returned."));
     }
 }

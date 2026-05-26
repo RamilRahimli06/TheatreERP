@@ -1,0 +1,3 @@
+- [PostgreSQL + Npgsql URI parsing](postgres-uri-parsing.md) — DATABASE_URL is a URI; must be parsed manually into key=value string before passing to Npgsql.
+- [EF Core schema bootstrap without migrations](ef-ensured-created.md) — EnsureCreatedAsync used instead of MigrateAsync; drop __EFMigrationsHistory first or it falsely signals DB is initialised.
+- [dotnet-ef global tool on Nix](dotnet-ef-nix.md) — Global dotnet-ef targets net8.0 and can't run on .NET 10 Nix SDK; use EnsureCreatedAsync instead of migrations for this environment.
