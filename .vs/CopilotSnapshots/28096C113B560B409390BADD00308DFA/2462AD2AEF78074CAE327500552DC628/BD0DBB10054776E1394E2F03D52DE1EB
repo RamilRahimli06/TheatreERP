@@ -1,0 +1,256 @@
+﻿using FirebaseAdmin;
+using FirebaseAdmin.Messaging;
+using Google.Apis.Auth.OAuth2;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using TheatreERP.Application.Common.Interfaces;
+
+namespace TheatreERP.Infrastructure.Notifications;
+
+// ═════════════════════════════════════════════════════════════════════════════
+// SETTINGS
+// ═════════════════════════════════════════════════════════════════════════════
+
+/// <summary>
+/// Firebase configuration bound from the <c>Firebase</c> section of
+/// <c>appsettings.json</c> (or user secrets / environment variables).
+/// </summary>
+public sealed class FirebaseSettings
+{
+    public const string SectionName = "Firebase";
+
+    /// <summary>
+    /// Absolute path to the Firebase service-account JSON credential file.
+    /// In production use an environment variable or Kubernetes secret instead
+    /// of a file checked into source control.
+    /// Example: "/run/secrets/firebase-credentials.json"
+    /// </summary>
+    public string CredentialFilePath { get; init; } = string.Empty;
+
+    /// <summary>Firebase project ID (optional – read from the credential file if omitted).</summary>
+    public string? ProjectId { get; init; }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// FIREBASE NOTIFICATION SERVICE
+// ═════════════════════════════════════════════════════════════════════════════
+
+/// <summary>
+/// Concrete <see cref="INotificationService"/> backed by Firebase Cloud Messaging.
+///
+/// Resilience contract:
+/// • An invalid or unregistered device token causes the method to return
+///   <c>false</c> and log a warning – the caller's pipeline is never interrupted.
+/// • Any other FCM exception is caught, logged, and swallowed so that a
+///   notification failure never prevents a successful database update.
+///
+/// Thread safety: <see cref="FirebaseMessaging.DefaultInstance"/> is a
+/// singleton and is thread-safe; this class can be registered as Scoped.
+/// </summary>
+public sealed class FirebaseNotificationService : INotificationService
+{
+    private readonly ILogger<FirebaseNotificationService> _logger;
+
+    // FCM error codes that indicate a token is permanently invalid.
+    private static readonly HashSet<string> _unregisteredCodes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "registration-token-not-registered",
+        "invalid-registration-token",
+        "invalid-argument"
+    };
+
+    public FirebaseNotificationService(ILogger<FirebaseNotificationService> logger)
+        => _logger = logger;
+
+    // ── Single device ──────────────────────────────────────────────────────────
+
+    /// <inheritdoc/>
+    public async Task<bool> SendPushNotificationAsync(
+        string                       deviceToken,
+        string                       title,
+        string                       body,
+        IDictionary<string, string>? data = null,
+        CancellationToken            ct   = default)
+    {
+        if (string.IsNullOrWhiteSpace(deviceToken))
+        {
+            _logger.LogDebug("Push notification skipped – device token is null or empty.");
+            return false;
+        }
+
+        var message = BuildMessage(deviceToken, title, body, data);
+
+        try
+        {
+            var messageId = await FirebaseMessaging.DefaultInstance.SendAsync(message, ct);
+
+            _logger.LogInformation(
+                "FCM notification sent – MessageId={MessageId}, Title={Title}",
+                messageId, title);
+
+            return true;
+        }
+        catch (FirebaseMessagingException ex) when (IsInvalidToken(ex))
+        {
+            // The token is stale or was revoked – log and return false.
+            // The caller (or a background cleanup job) should remove this token.
+            _logger.LogWarning(
+                "FCM delivery failed – token is invalid or unregistered. " +
+                "ErrorCode={ErrorCode}, Token={TokenPrefix}…",
+                ex.MessagingErrorCode,
+                deviceToken[..Math.Min(10, deviceToken.Length)]);
+
+            return false;
+        }
+        catch (FirebaseMessagingException ex)
+        {
+            _logger.LogError(ex,
+                "FCM error sending notification – ErrorCode={ErrorCode}, Title={Title}",
+                ex.MessagingErrorCode, title);
+
+            return false;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex,
+                "Unexpected error sending FCM notification – Title={Title}", title);
+
+            return false;
+        }
+    }
+
+    // ── Multicast (fan-out) ────────────────────────────────────────────────────
+
+    /// <inheritdoc/>
+    public async Task SendMulticastAsync(
+        IEnumerable<string>          deviceTokens,
+        string                       title,
+        string                       body,
+        IDictionary<string, string>? data = null,
+        CancellationToken            ct   = default)
+    {
+        // Filter out empty / null tokens before we even hit FCM.
+        var validTokens = deviceTokens
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .Distinct()
+            .ToList();
+
+        if (validTokens.Count == 0)
+        {
+            _logger.LogDebug("Multicast skipped – no valid device tokens.");
+            return;
+        }
+
+        // FCM accepts a maximum of 500 tokens per MulticastMessage batch.
+        const int maxBatchSize = 500;
+
+        foreach (var batch in validTokens.Chunk(maxBatchSize))
+        {
+            await SendBatchAsync(batch, title, body, data, ct);
+        }
+    }
+
+    // ── Private helpers ────────────────────────────────────────────────────────
+
+    private async Task SendBatchAsync(
+        IReadOnlyCollection<string>  tokens,
+        string                       title,
+        string                       body,
+        IDictionary<string, string>? data,
+        CancellationToken            ct)
+    {
+        var multicast = new MulticastMessage
+        {
+            Tokens       = tokens.ToList(),
+            Notification = new Notification { Title = title, Body = body },
+            Data         = data,
+            Android      = new AndroidConfig
+            {
+                Priority = Priority.High,
+                Notification = new AndroidNotification
+                {
+                    Title     = title,
+                    Body      = body,
+                    Sound     = "default",
+                    ClickAction = "FLUTTER_NOTIFICATION_CLICK"
+                }
+            },
+            Apns = new ApnsConfig
+            {
+                Aps = new Aps
+                {
+                    Alert = new ApsAlert { Title = title, Body = body },
+                    Sound = "default",
+                    Badge = 1
+                }
+            }
+        };
+
+        try
+        {
+            var response = await FirebaseMessaging.DefaultInstance
+                .SendEachForMulticastAsync(multicast, ct);
+
+            _logger.LogInformation(
+                "FCM multicast – SuccessCount={Success}, FailureCount={Failure}, Total={Total}",
+                response.SuccessCount, response.FailureCount, tokens.Count);
+
+            // Log individual token failures at debug level for diagnostics.
+            if (response.FailureCount > 0)
+            {
+                for (int i = 0; i < response.Responses.Count; i++)
+                {
+                    var r = response.Responses[i];
+                    if (!r.IsSuccess)
+                    {
+                        _logger.LogWarning(
+                            "FCM delivery failed for token index {Index} – ErrorCode={Code}",
+                            i, r.Exception?.MessagingErrorCode);
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex,
+                "FCM multicast batch failed – Title={Title}, TokenCount={Count}",
+                title, tokens.Count);
+        }
+    }
+
+    private static Message BuildMessage(
+        string                       token,
+        string                       title,
+        string                       body,
+        IDictionary<string, string>? data) => new()
+    {
+        Token        = token,
+        Notification = new Notification { Title = title, Body = body },
+        Data         = data,
+        Android      = new AndroidConfig
+        {
+            Priority = Priority.High,
+            Notification = new AndroidNotification
+            {
+                Title       = title,
+                Body        = body,
+                Sound       = "default",
+                ClickAction = "FLUTTER_NOTIFICATION_CLICK"
+            }
+        },
+        Apns = new ApnsConfig
+        {
+            Aps = new Aps
+            {
+                Alert = new ApsAlert { Title = title, Body = body },
+                Sound = "default",
+                Badge = 1
+            }
+        }
+    };
+
+    private static bool IsInvalidToken(FirebaseMessagingException ex)
+        => ex.MessagingErrorCode is MessagingErrorCode.Unregistered
+                                 or MessagingErrorCode.InvalidArgument
+        || _unregisteredCodes.Contains(ex.ErrorCode ?? string.Empty);
+}

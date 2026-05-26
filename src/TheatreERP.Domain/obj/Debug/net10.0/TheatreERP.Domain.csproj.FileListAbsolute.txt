@@ -1,0 +1,14 @@
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\bin\Debug\net10.0\TheatreERP.Domain.deps.json
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\bin\Debug\net10.0\TheatreERP.Domain.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\bin\Debug\net10.0\TheatreERP.Domain.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\bin\Debug\net10.0\TheatreERP.Domain.pdb
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.csproj.AssemblyReference.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\refint\TheatreERP.Domain.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.pdb
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\TheatreERP.Domain.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Domain\obj\Debug\net10.0\ref\TheatreERP.Domain.dll

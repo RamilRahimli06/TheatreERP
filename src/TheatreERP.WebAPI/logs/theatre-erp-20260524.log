@@ -1,0 +1,235 @@
+2026-05-24 02:26:30.286 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-24 02:26:30.470 +04:00 [ERR] An error occurred while seeding the database.
+System.InvalidOperationException: An error was generated for warning 'Microsoft.EntityFrameworkCore.Migrations.PendingModelChangesWarning': The model for context 'TheatreDbContext' has pending changes. Add a new migration before updating the database. This exception can be suppressed or logged by passing event ID 'RelationalEventId.PendingModelChangesWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition`1.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, TParam arg)
+   at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<<Main>$>g__SeedDatabaseAsync|0_0(WebApplication app) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI\Program.cs:line 178
+2026-05-24 02:26:30.496 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-24 02:26:30.688 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-24 02:26:30.689 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-24 02:26:30.735 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-24 02:26:30.736 +04:00 [INF] Hosting environment: Development
+2026-05-24 02:26:30.738 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-24 02:26:31.553 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/ - null null
+2026-05-24 02:26:31.773 +04:00 [INF] HTTP GET / responded 301 in 8.0042 ms
+2026-05-24 02:26:31.785 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/ - 301 null null 236.3341ms
+2026-05-24 02:26:31.832 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-24 02:26:31.935 +04:00 [INF] HTTP GET /index.html responded 200 in 91.1274 ms
+2026-05-24 02:26:31.940 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 108.8731ms
+2026-05-24 02:26:31.942 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.css - null null
+2026-05-24 02:26:31.942 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger-ui.css - null null
+2026-05-24 02:26:31.942 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger-ui-standalone-preset.js - null null
+2026-05-24 02:26:31.942 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger-ui-bundle.js - null null
+2026-05-24 02:26:31.944 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-24 02:26:31.944 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-24 02:26:31.963 +04:00 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A'
+2026-05-24 02:26:31.973 +04:00 [INF] HTTP GET /index.js responded 200 in 0.6718 ms
+2026-05-24 02:26:31.979 +04:00 [INF] HTTP GET /index.css responded 200 in 26.3852 ms
+2026-05-24 02:26:31.982 +04:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2026-05-24 02:26:31.982 +04:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2026-05-24 02:26:31.982 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 37.7289ms
+2026-05-24 02:26:31.983 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 38.8459ms
+2026-05-24 02:26:31.985 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.css - 200 202 text/css 43.7455ms
+2026-05-24 02:26:31.986 +04:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2026-05-24 02:26:31.990 +04:00 [INF] HTTP GET /swagger-ui.css responded 200 in 33.7989 ms
+2026-05-24 02:26:31.990 +04:00 [INF] HTTP GET /swagger-ui-standalone-preset.js responded 200 in 29.3585 ms
+2026-05-24 02:26:32.011 +04:00 [INF] HTTP GET /swagger-ui-bundle.js responded 200 in 44.6551 ms
+2026-05-24 02:26:32.016 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger-ui.css - 200 152034 text/css 74.3388ms
+2026-05-24 02:26:32.019 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger-ui-standalone-preset.js - 200 230293 text/javascript 76.902ms
+2026-05-24 02:26:32.022 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger-ui-bundle.js - 200 1452753 text/javascript 79.7894ms
+2026-05-24 02:26:32.022 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-24 02:26:32.131 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 108.8453ms
+2026-05-24 02:26:32.168 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-24 02:26:32.187 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/favicon-32x32.png - null null
+2026-05-24 02:26:32.192 +04:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2026-05-24 02:26:32.195 +04:00 [INF] HTTP GET /favicon-32x32.png responded 200 in 2.8213 ms
+2026-05-24 02:26:32.198 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/favicon-32x32.png - 200 628 image/png 11.3517ms
+2026-05-24 02:26:32.229 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 54.9228 ms
+2026-05-24 02:26:32.233 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 64.5276ms
+2026-05-24 02:29:47.005 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-24 02:29:47.220 +04:00 [ERR] An error occurred while seeding the database.
+System.InvalidOperationException: An error was generated for warning 'Microsoft.EntityFrameworkCore.Migrations.PendingModelChangesWarning': The model for context 'TheatreDbContext' has pending changes. Add a new migration before updating the database. This exception can be suppressed or logged by passing event ID 'RelationalEventId.PendingModelChangesWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition`1.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, TParam arg)
+   at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<<Main>$>g__SeedDatabaseAsync|0_0(WebApplication app) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI\Program.cs:line 178
+2026-05-24 02:29:47.244 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-24 02:29:47.392 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-24 02:29:47.393 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-24 02:29:47.433 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-24 02:29:47.434 +04:00 [INF] Hosting environment: Development
+2026-05-24 02:29:47.435 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-24 02:29:47.581 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-24 02:29:47.708 +04:00 [INF] HTTP GET /index.html responded 200 in 48.1918 ms
+2026-05-24 02:29:47.713 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 133.1593ms
+2026-05-24 02:29:47.719 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-24 02:29:47.719 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-24 02:29:47.719 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-24 02:29:47.728 +04:00 [INF] HTTP GET /index.js responded 200 in 1.0627 ms
+2026-05-24 02:29:47.731 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 10.9767ms
+2026-05-24 02:29:47.733 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 13.0395ms
+2026-05-24 02:29:47.754 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 34.8747ms
+2026-05-24 02:29:48.001 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-24 02:29:48.035 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 31.5254 ms
+2026-05-24 02:29:48.038 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 37.6677ms
+2026-05-24 02:49:14.568 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-24 02:49:15.022 +04:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-24 02:49:15.037 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-24 02:49:15.065 +04:00 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-24 02:49:15.137 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-24 02:49:15.157 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-24 02:49:15.160 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-24 02:49:15.174 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-24 02:49:15.185 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-24 02:49:15.190 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-24 02:49:15.446 +04:00 [INF] Executed DbCommand (30ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.461 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.578 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Roles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-24 02:49:15.602 +04:00 [INF] Executed DbCommand (12ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.604 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.609 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Roles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-24 02:49:15.612 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.614 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.616 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Roles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-24 02:49:15.618 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.620 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.623 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Roles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-24 02:49:15.626 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.628 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-24 02:49:15.631 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Roles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+VALUES (@p0, @p1, @p2, @p3);
+2026-05-24 02:49:15.646 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-24 02:49:15.684 +04:00 [INF] Executed DbCommand (10ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-24 02:49:15.800 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-24 02:49:15.806 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-24 02:49:15.882 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (Size = 100), @p7='?' (Size = 100), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTimeOffset), @p10='?' (Size = 256), @p11='?' (Size = 256), @p12='?' (Size = 4000), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 500), @p16='?' (DbType = DateTime2), @p17='?' (DbType = Int32), @p18='?' (Size = 4000), @p19='?' (Size = 200), @p20='?' (DbType = Boolean), @p21='?' (DbType = DateTime2), @p22='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [AccessFailedCount], [ConcurrencyStamp], [CreatedAt], [Email], [EmailConfirmed], [FirstName], [LastName], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [RefreshToken], [RefreshTokenExpiresAt], [Role], [SecurityStamp], [Specialisation], [TwoFactorEnabled], [UpdatedAt], [UserName])
+OUTPUT INSERTED.[IsActive], INSERTED.[IsDeleted]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22);
+2026-05-24 02:49:15.906 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-24 02:49:15.952 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p='?' (Size = 450), @p1='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [UserRoles] AS [u]
+WHERE [u].[UserId] = @p AND [u].[RoleId] = @p1
+2026-05-24 02:49:15.957 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-24 02:49:15.979 +04:00 [INF] Executed DbCommand (13ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-24 02:49:15.987 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-24 02:49:16.020 +04:00 [INF] Executed DbCommand (19ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p26='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p27='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 256), @p6='?' (DbType = Boolean), @p7='?' (Size = 100), @p8='?' (DbType = Boolean), @p9='?' (DbType = Boolean), @p10='?' (Size = 100), @p11='?' (DbType = Boolean), @p12='?' (DbType = DateTimeOffset), @p13='?' (Size = 256), @p14='?' (Size = 256), @p15='?' (Size = 4000), @p16='?' (Size = 4000), @p17='?' (DbType = Boolean), @p18='?' (Size = 500), @p19='?' (DbType = DateTime2), @p20='?' (DbType = Int32), @p21='?' (Size = 4000), @p22='?' (Size = 200), @p23='?' (DbType = Boolean), @p24='?' (DbType = DateTime2), @p25='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [UserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [Users] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [CreatedAt] = @p4, [Email] = @p5, [EmailConfirmed] = @p6, [FirstName] = @p7, [IsActive] = @p8, [IsDeleted] = @p9, [LastName] = @p10, [LockoutEnabled] = @p11, [LockoutEnd] = @p12, [NormalizedEmail] = @p13, [NormalizedUserName] = @p14, [PasswordHash] = @p15, [PhoneNumber] = @p16, [PhoneNumberConfirmed] = @p17, [RefreshToken] = @p18, [RefreshTokenExpiresAt] = @p19, [Role] = @p20, [SecurityStamp] = @p21, [Specialisation] = @p22, [TwoFactorEnabled] = @p23, [UpdatedAt] = @p24, [UserName] = @p25
+OUTPUT 1
+WHERE [Id] = @p26 AND [ConcurrencyStamp] = @p27;
+2026-05-24 02:49:16.024 +04:00 [INF] Database migration and seed completed.
+2026-05-24 02:49:16.169 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-24 02:49:16.170 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-24 02:49:16.222 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-24 02:49:16.224 +04:00 [INF] Hosting environment: Development
+2026-05-24 02:49:16.224 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-24 02:49:17.038 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-24 02:49:17.267 +04:00 [INF] HTTP GET /index.html responded 200 in 106.3643 ms
+2026-05-24 02:49:17.273 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-24 02:49:17.273 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-24 02:49:17.273 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-24 02:49:17.276 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 241.0691ms
+2026-05-24 02:49:17.286 +04:00 [INF] HTTP GET /index.js responded 200 in 3.1061 ms
+2026-05-24 02:49:17.287 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 14.1044ms
+2026-05-24 02:49:17.291 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 18.3644ms
+2026-05-24 02:49:17.322 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 49.5686ms
+2026-05-24 02:49:17.358 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-24 02:49:17.593 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 231.2419 ms
+2026-05-24 02:49:17.597 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 239.1716ms

@@ -1,0 +1,17 @@
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Application.deps.json
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Application.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Application.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Application.pdb
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Domain.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\bin\Debug\net10.0\TheatreERP.Domain.pdb
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.csproj.AssemblyReference.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreE.42702A80.Up2Date
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\refint\TheatreERP.Application.dll
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.pdb
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\TheatreERP.Application.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Application\obj\Debug\net10.0\ref\TheatreERP.Application.dll

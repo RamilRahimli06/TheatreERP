@@ -1,0 +1,61 @@
+﻿using Microsoft.AspNetCore.Identity;
+using TheatreERP.Domain.Enums;
+
+namespace TheatreERP.Domain.Entities;
+
+/// <summary>
+/// Theatre ERP application user.
+/// Extends ASP.NET Core <see cref="IdentityUser"/> with theatre-specific
+/// profile data and refresh-token persistence.
+/// </summary>
+public sealed class AppUser : IdentityUser
+{
+    /// <summary>User's first name.</summary>
+    public string FirstName { get; set; } = string.Empty;
+
+    /// <summary>User's last name.</summary>
+    public string LastName { get; set; } = string.Empty;
+
+    /// <summary>Role held by this user inside the ERP.</summary>
+    public UserRole Role { get; set; }
+
+    /// <summary>
+    /// Professional specialisation, e.g. "Soprano", "Baritone",
+    /// "Ballet Master", "Principal Conductor".
+    /// </summary>
+    public string? Specialisation { get; set; }
+
+    /// <summary>Whether the account is active and can log in.</summary>
+    public bool IsActive { get; set; } = true;
+
+    /// <summary>UTC creation timestamp.</summary>
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>UTC last-modified timestamp.</summary>
+    public DateTime? UpdatedAt { get; set; }
+
+    /// <summary>Soft-delete flag.</summary>
+    public bool IsDeleted { get; set; } = false;
+
+    // --- Refresh token ---
+
+    /// <summary>Opaque refresh token value stored server-side.</summary>
+    public string? RefreshToken { get; set; }
+
+    /// <summary>UTC expiry of the current refresh token.</summary>
+    public DateTime? RefreshTokenExpiresAt { get; set; }
+
+    // --- Navigation properties ---
+
+    /// <summary>Rehearsals for which this user is the assigned conductor.</summary>
+    public ICollection<Rehearsal> ConductedRehearsals { get; set; } = new List<Rehearsal>();
+
+    /// <summary>Rehearsal participation records for this user.</summary>
+    public ICollection<RehearsalParticipant> RehearsalParticipations { get; set; }
+        = new List<RehearsalParticipant>();
+
+    // --- Computed ---
+
+    /// <summary>Returns the user's full display name.</summary>
+    public string FullName => $"{FirstName} {LastName}".Trim();
+}

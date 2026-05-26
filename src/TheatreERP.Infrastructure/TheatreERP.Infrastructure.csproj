@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TheatreERP.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TheatreERP.Application\TheatreERP.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Authentication & Identity -->
+    <PackageReference Include="FirebaseAdmin"                                          Version="3.1.0"  />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"         Version="10.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"     Version="10.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Core"                     Version="1.2.0"  />
+    <!-- Database -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer"               Version="10.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools"                   Version="10.0.8"
+                      PrivateAssets="all"
+                      IncludeAssets="runtime; build; native; contentfiles; analyzers" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt"                       Version="8.4.0"  />
+    <!-- PDF Generation -->
+    <PackageReference Include="QuestPDF"                                               Version="2024.10.4" />
+  </ItemGroup>
+</Project>

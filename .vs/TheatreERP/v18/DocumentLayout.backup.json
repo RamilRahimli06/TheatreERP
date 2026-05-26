@@ -1,0 +1,118 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.application\\features\\users\\commands\\createusercommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|solutionrelative:src\\theatreerp.application\\features\\users\\commands\\createusercommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\TheatreERP.Infrastructure\\TheatreERP.Infrastructure.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.infrastructure\\migrations\\20260526114130_changed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\TheatreERP.Infrastructure\\TheatreERP.Infrastructure.csproj|solutionrelative:src\\theatreerp.infrastructure\\migrations\\20260526114130_changed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.application\\common\\interfaces\\iservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|solutionrelative:src\\theatreerp.application\\common\\interfaces\\iservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\TheatreERP.WebAPI\\TheatreERP.WebAPI.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEF0-234567890123}|src\\TheatreERP.WebAPI\\TheatreERP.WebAPI.csproj|solutionrelative:src\\theatreerp.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.application\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|src\\TheatreERP.Application\\TheatreERP.Application.csproj|solutionrelative:src\\theatreerp.application\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\TheatreERP.Infrastructure\\TheatreERP.Infrastructure.csproj|c:\\users\\lenovo\\onedrive\\desktop\\theatreerp\\src\\theatreerp.infrastructure\\data\\configurations\\entityconfigurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-123456789012}|src\\TheatreERP.Infrastructure\\TheatreERP.Infrastructure.csproj|solutionrelative:src\\theatreerp.infrastructure\\data\\configurations\\entityconfigurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "20260526114130_Changed.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Infrastructure\\Migrations\\20260526114130_Changed.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.Infrastructure\\Migrations\\20260526114130_Changed.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Infrastructure\\Migrations\\20260526114130_Changed.cs",
+              "RelativeToolTip": "src\\TheatreERP.Infrastructure\\Migrations\\20260526114130_Changed.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:41:30.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CreateUserCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\Features\\Users\\Commands\\CreateUserCommand.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.Application\\Features\\Users\\Commands\\CreateUserCommand.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\Features\\Users\\Commands\\CreateUserCommand.cs",
+              "RelativeToolTip": "src\\TheatreERP.Application\\Features\\Users\\Commands\\CreateUserCommand.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAmwFAAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:33:08.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EntityConfigurations.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Infrastructure\\Data\\Configurations\\EntityConfigurations.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.Infrastructure\\Data\\Configurations\\EntityConfigurations.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Infrastructure\\Data\\Configurations\\EntityConfigurations.cs",
+              "RelativeToolTip": "src\\TheatreERP.Infrastructure\\Data\\Configurations\\EntityConfigurations.cs",
+              "ViewState": "AgIAABQBAAAAAAAAAIBQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:32:33.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DTOs.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\DTOs\\DTOs.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.Application\\DTOs\\DTOs.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\DTOs\\DTOs.cs",
+              "RelativeToolTip": "src\\TheatreERP.Application\\DTOs\\DTOs.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAIBQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:32:25.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IServices.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\Common\\Interfaces\\IServices.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.Application\\Common\\Interfaces\\IServices.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.Application\\Common\\Interfaces\\IServices.cs",
+              "RelativeToolTip": "src\\TheatreERP.Application\\Common\\Interfaces\\IServices.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:31:14.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.WebAPI\\Program.cs",
+              "RelativeDocumentMoniker": "src\\TheatreERP.WebAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\TheatreERP\\src\\TheatreERP.WebAPI\\Program.cs",
+              "RelativeToolTip": "src\\TheatreERP.WebAPI\\Program.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAgwGMAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T17:22:55.785Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

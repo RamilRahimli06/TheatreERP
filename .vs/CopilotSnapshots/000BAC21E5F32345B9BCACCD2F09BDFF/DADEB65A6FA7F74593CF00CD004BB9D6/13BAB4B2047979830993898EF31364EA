@@ -1,0 +1,185 @@
+﻿using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using QuestPDF.Infrastructure;
+using Serilog;
+using TheatreERP.Application;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Infrastructure;
+using TheatreERP.Infrastructure.BackgroundServices;
+using TheatreERP.Infrastructure.Data.Seed;
+using TheatreERP.Infrastructure.DependencyInjection;
+using TheatreERP.WebAPI.Extensions;
+using TheatreERP.WebAPI.Middleware;
+using TheatreERP.WebAPI.Services;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
+
+try
+{
+    Log.Information("Theatre ERP API starting…");
+
+    var builder = WebApplication.CreateBuilder(args);
+
+    builder.Host.UseSerilog((ctx, services, config) =>
+        config
+            .ReadFrom.Configuration(ctx.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.Console()
+            .WriteTo.File(
+                path:                  "logs/theatre-erp-.log",
+                rollingInterval:       RollingInterval.Day,
+                retainedFileCountLimit: 30));
+
+    builder.Services.AddApplication();
+    builder.Services.AddInfrastructure(builder.Configuration);
+
+    builder.Services.AddHttpContextAccessor();
+    builder.Services.AddScoped<ICurrentUser, CurrentUserService>();
+
+    builder.Services
+        .AddControllers()
+        .AddJsonOptions(opts =>
+        {
+            opts.JsonSerializerOptions.Converters.Add(
+                new System.Text.Json.Serialization.JsonStringEnumConverter());
+            opts.JsonSerializerOptions.DefaultIgnoreCondition =
+                System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
+        });
+
+    builder.Services.AddSwaggerWithJwt();
+
+    builder.Services.AddSignalRWithOptions();
+
+    var allowedOrigins = builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? Array.Empty<string>();
+
+    builder.Services.AddCors(options =>
+    {
+        // Production: only allow explicitly listed origins.
+        options.AddPolicy("DefaultCorsPolicy", policy =>
+            policy
+                .WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials());
+
+        options.AddPolicy("SwaggerPolicy", policy =>
+            policy
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod());
+    });
+
+    // ── Rate Limiting ──────────────────────────────────────────────────────────
+    var permitLimit   = builder.Configuration.GetValue("RateLimiting:PermitLimit",   100);
+    var windowSeconds = builder.Configuration.GetValue("RateLimiting:WindowSeconds",  60);
+
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.AddFixedWindowLimiter("GlobalFixedWindow", o =>
+        {
+            o.PermitLimit          = permitLimit;
+            o.Window               = TimeSpan.FromSeconds(windowSeconds);
+            o.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            o.QueueLimit           = 5;
+        });
+
+        options.AddFixedWindowLimiter("AuthRateLimit", o =>
+        {
+            o.PermitLimit = 10;
+            o.Window      = TimeSpan.FromMinutes(1);
+            o.QueueLimit  = 0;
+        });
+
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    });
+
+    // ── Firebase Cloud Messaging ───────────────────────────────────────────────
+    // Reads the credential file path from "Firebase:CredentialFilePath".
+    // Falls back to Application Default Credentials on GCP / Cloud Run / GKE.
+    // Falls back to NullNotificationService when no credential is configured
+    // (development machines without the JSON key file can still run the API).
+    builder.Services.AddFirebaseNotifications(builder.Configuration);
+
+    // ── QuestPDF – Rehearsal Schedule PDF export ───────────────────────────────
+    // Sets QuestPDF.Settings.License = LicenseType.Community and registers
+    // IPdfService → RehearsalSchedulePdfService as a Singleton.
+    builder.Services.AddPdfServices();
+
+    // ── Background Services ────────────────────────────────────────────────────
+    // RehearsalReminderWorker polls every 15 minutes for approved rehearsals
+    // that start between 1 h 30 m and 2 h from now, then sends FCM reminders.
+    builder.Services.AddHostedService<RehearsalReminderWorker>();
+
+    // ── Health checks ──────────────────────────────────────────────────────────
+    builder.Services.AddHealthChecks();
+
+    // ═════════════════════════════════════════════════════════════════════════
+    // Build the WebApplication
+    // ═════════════════════════════════════════════════════════════════════════
+    var app = builder.Build();
+
+    // ── 1. Global exception handler – must be the outermost middleware ─────────
+    app.UseGlobalExceptionHandler();
+
+    // ── 2. Force HTTPS ─────────────────────────────────────────────────────────
+    app.UseHttpsRedirection();
+
+    // ── 3. Structured request logging via Serilog ──────────────────────────────
+    app.UseSerilogRequestLogging(opts =>
+    {
+        opts.MessageTemplate =
+            "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+    });
+
+    // ── 4. Swagger UI ──────────────────────────────────────────────────────────
+    app.UseSwaggerWithUi();
+
+    // ── 5. CORS (before auth middleware and before MapHub) ─────────────────────
+    app.UseCors(app.Environment.IsDevelopment() ? "SwaggerPolicy" : "DefaultCorsPolicy");
+
+    // ── 6. Rate limiting ───────────────────────────────────────────────────────
+    app.UseRateLimiter();
+
+    // ── 7. Authentication and authorisation pipeline ───────────────────────────
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    // ── 8. Map REST API controllers ────────────────────────────────────────────
+    app.MapControllers()
+        .RequireRateLimiting("GlobalFixedWindow");
+
+    // ── 9. Map SignalR hub ─────────────────────────────────────────────────────
+    // JWT tokens passed via ?access_token=… are accepted for WebSocket/SSE.
+    // The [Authorize] attribute on the hub class provides secondary enforcement.
+    app.MapRehearsalHub();
+
+    // ── 10. Health check endpoint ──────────────────────────────────────────────
+    app.MapHealthChecks("/health");
+
+    // ── 11. Database migration + full reference-data seeding ──────────────────
+    // Runs in all environments so that the database is always in a known state.
+    // The seeder is idempotent – safe to run on every application start.
+    await DatabaseSeeder.SeedAsync(app.Services);
+
+    Log.Information("Theatre ERP API initialised. Listening for requests.");
+
+    await app.RunAsync();
+}
+catch (Exception ex) when (ex is not HostAbortedException)
+{
+    Log.Fatal(ex, "Theatre ERP API failed to start.");
+    throw;
+}
+finally
+{
+    // Flush and close all Serilog sinks before the process exits.
+    await Log.CloseAndFlushAsync();
+}
+
+// ── Integration-test hook: makes the implicit Program class accessible ────────
+public partial class Program { }

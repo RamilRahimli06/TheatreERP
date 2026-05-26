@@ -1,0 +1,657 @@
+2026-05-26 01:03:03.137 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 01:03:03.806 +04:00 [INF] Executed DbCommand (41ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 01:03:03.831 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-26 01:03:03.883 +04:00 [INF] Executed DbCommand (38ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-26 01:03:03.994 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-26 01:03:04.021 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 01:03:04.025 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-26 01:03:04.041 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-26 01:03:04.055 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 01:03:04.063 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-26 01:03:04.527 +04:00 [INF] Executed DbCommand (24ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:03:04.620 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:03:04.623 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:03:04.626 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:03:04.630 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:03:04.659 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 01:03:04.723 +04:00 [INF] Executed DbCommand (16ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 01:03:04.794 +04:00 [INF] Database migration and seed completed.
+2026-05-26 01:03:05.098 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-26 01:03:05.100 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-26 01:03:05.180 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 01:03:05.181 +04:00 [INF] Hosting environment: Development
+2026-05-26 01:03:05.182 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-26 01:03:06.279 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-26 01:03:06.550 +04:00 [INF] HTTP GET /index.html responded 200 in 108.7030 ms
+2026-05-26 01:03:06.558 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 281.0903ms
+2026-05-26 01:03:06.561 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-26 01:03:06.561 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-26 01:03:06.561 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-26 01:03:06.572 +04:00 [INF] HTTP GET /index.js responded 200 in 2.2685 ms
+2026-05-26 01:03:06.575 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 13.3108ms
+2026-05-26 01:03:06.582 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 20.3586ms
+2026-05-26 01:03:06.635 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 73.9467ms
+2026-05-26 01:03:06.676 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-26 01:03:06.865 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 185.1548 ms
+2026-05-26 01:03:06.868 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 192.2207ms
+2026-05-26 01:14:32.257 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 01:14:32.861 +04:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 01:14:32.878 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-26 01:14:32.922 +04:00 [INF] Executed DbCommand (38ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-26 01:14:32.990 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-26 01:14:33.012 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 01:14:33.017 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-26 01:14:33.035 +04:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-26 01:14:33.049 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 01:14:33.058 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-26 01:14:33.353 +04:00 [INF] Executed DbCommand (20ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:14:33.421 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:14:33.425 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:14:33.429 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:14:33.433 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 01:14:33.450 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 01:14:33.495 +04:00 [INF] Executed DbCommand (14ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 01:14:33.553 +04:00 [INF] Database migration and seed completed.
+2026-05-26 01:14:33.736 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-26 01:14:33.738 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-26 01:14:33.789 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 01:14:33.791 +04:00 [INF] Hosting environment: Development
+2026-05-26 01:14:33.792 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-26 01:14:34.241 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-26 01:14:34.423 +04:00 [INF] HTTP GET /index.html responded 200 in 84.7291 ms
+2026-05-26 01:14:34.432 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-26 01:14:34.432 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 193.6232ms
+2026-05-26 01:14:34.432 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-26 01:14:34.440 +04:00 [INF] HTTP GET /index.js responded 200 in 2.1240 ms
+2026-05-26 01:14:34.440 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-26 01:14:34.448 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 16.9851ms
+2026-05-26 01:14:34.454 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 21.4158ms
+2026-05-26 01:14:34.481 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 40.9944ms
+2026-05-26 01:14:34.516 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-26 01:14:34.667 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 146.8957 ms
+2026-05-26 01:14:34.670 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 154.4889ms
+2026-05-26 15:20:22.409 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 15:20:22.841 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 15:20:23.333 +04:00 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 15:20:23.349 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-26 15:20:23.378 +04:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-26 15:20:23.441 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-26 15:20:23.461 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 15:20:23.465 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-26 15:20:23.480 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-26 15:20:23.493 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 15:20:23.498 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-26 15:20:23.504 +04:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 15:20:23.754 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:20:23.807 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:20:23.811 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:20:23.814 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:20:23.817 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:20:23.855 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:23.901 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:23.981 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-26 15:20:23.988 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:24.097 +04:00 [INF] Executed DbCommand (10ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 256), @p6='?' (DbType = Boolean), @p7='?' (Size = 100), @p8='?' (Size = 100), @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTimeOffset), @p11='?' (Size = 256), @p12='?' (Size = 256), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 500), @p17='?' (DbType = DateTime2), @p18='?' (DbType = Int32), @p19='?' (Size = 4000), @p20='?' (Size = 200), @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime2), @p23='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [AccessFailedCount], [ConcurrencyStamp], [CreatedAt], [DeviceToken], [Email], [EmailConfirmed], [FirstName], [LastName], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [RefreshToken], [RefreshTokenExpiresAt], [Role], [SecurityStamp], [Specialisation], [TwoFactorEnabled], [UpdatedAt], [UserName])
+OUTPUT INSERTED.[IsActive], INSERTED.[IsDeleted]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+2026-05-26 15:20:24.131 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-26 15:20:24.185 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p='?' (Size = 450), @p1='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [UserRoles] AS [u]
+WHERE [u].[UserId] = @p AND [u].[RoleId] = @p1
+2026-05-26 15:20:24.192 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-26 15:20:24.206 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-26 15:20:24.211 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:24.240 +04:00 [INF] Executed DbCommand (12ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p27='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p28='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 256), @p7='?' (DbType = Boolean), @p8='?' (Size = 100), @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (Size = 100), @p12='?' (DbType = Boolean), @p13='?' (DbType = DateTimeOffset), @p14='?' (Size = 256), @p15='?' (Size = 256), @p16='?' (Size = 4000), @p17='?' (Size = 4000), @p18='?' (DbType = Boolean), @p19='?' (Size = 500), @p20='?' (DbType = DateTime2), @p21='?' (DbType = Int32), @p22='?' (Size = 4000), @p23='?' (Size = 200), @p24='?' (DbType = Boolean), @p25='?' (DbType = DateTime2), @p26='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [UserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [Users] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [CreatedAt] = @p4, [DeviceToken] = @p5, [Email] = @p6, [EmailConfirmed] = @p7, [FirstName] = @p8, [IsActive] = @p9, [IsDeleted] = @p10, [LastName] = @p11, [LockoutEnabled] = @p12, [LockoutEnd] = @p13, [NormalizedEmail] = @p14, [NormalizedUserName] = @p15, [PasswordHash] = @p16, [PhoneNumber] = @p17, [PhoneNumberConfirmed] = @p18, [RefreshToken] = @p19, [RefreshTokenExpiresAt] = @p20, [Role] = @p21, [SecurityStamp] = @p22, [Specialisation] = @p23, [TwoFactorEnabled] = @p24, [UpdatedAt] = @p25, [UserName] = @p26
+OUTPUT 1
+WHERE [Id] = @p27 AND [ConcurrencyStamp] = @p28;
+2026-05-26 15:20:24.246 +04:00 [INF] DatabaseSeeder: user 'conductor@theatre-erp.com' created with role 'Conductor'.
+2026-05-26 15:20:24.249 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:24.301 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-26 15:20:24.305 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:24.312 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 256), @p6='?' (DbType = Boolean), @p7='?' (Size = 100), @p8='?' (Size = 100), @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTimeOffset), @p11='?' (Size = 256), @p12='?' (Size = 256), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 500), @p17='?' (DbType = DateTime2), @p18='?' (DbType = Int32), @p19='?' (Size = 4000), @p20='?' (Size = 200), @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime2), @p23='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [AccessFailedCount], [ConcurrencyStamp], [CreatedAt], [DeviceToken], [Email], [EmailConfirmed], [FirstName], [LastName], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [RefreshToken], [RefreshTokenExpiresAt], [Role], [SecurityStamp], [Specialisation], [TwoFactorEnabled], [UpdatedAt], [UserName])
+OUTPUT INSERTED.[IsActive], INSERTED.[IsDeleted]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+2026-05-26 15:20:24.316 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-26 15:20:24.319 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p='?' (Size = 450), @p1='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [UserRoles] AS [u]
+WHERE [u].[UserId] = @p AND [u].[RoleId] = @p1
+2026-05-26 15:20:24.323 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedRoleName
+2026-05-26 15:20:24.327 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedUserName] = @normalizedUserName
+2026-05-26 15:20:24.330 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:20:24.335 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p27='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p28='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 256), @p7='?' (DbType = Boolean), @p8='?' (Size = 100), @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (Size = 100), @p12='?' (DbType = Boolean), @p13='?' (DbType = DateTimeOffset), @p14='?' (Size = 256), @p15='?' (Size = 256), @p16='?' (Size = 4000), @p17='?' (Size = 4000), @p18='?' (DbType = Boolean), @p19='?' (Size = 500), @p20='?' (DbType = DateTime2), @p21='?' (DbType = Int32), @p22='?' (Size = 4000), @p23='?' (Size = 200), @p24='?' (DbType = Boolean), @p25='?' (DbType = DateTime2), @p26='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [UserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [Users] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [CreatedAt] = @p4, [DeviceToken] = @p5, [Email] = @p6, [EmailConfirmed] = @p7, [FirstName] = @p8, [IsActive] = @p9, [IsDeleted] = @p10, [LastName] = @p11, [LockoutEnabled] = @p12, [LockoutEnd] = @p13, [NormalizedEmail] = @p14, [NormalizedUserName] = @p15, [PasswordHash] = @p16, [PhoneNumber] = @p17, [PhoneNumberConfirmed] = @p18, [RefreshToken] = @p19, [RefreshTokenExpiresAt] = @p20, [Role] = @p21, [SecurityStamp] = @p22, [Specialisation] = @p23, [TwoFactorEnabled] = @p24, [UpdatedAt] = @p25, [UserName] = @p26
+OUTPUT 1
+WHERE [Id] = @p27 AND [ConcurrencyStamp] = @p28;
+2026-05-26 15:20:24.338 +04:00 [INF] DatabaseSeeder: user 'vocalist@theatre-erp.com' created with role 'Artist'.
+2026-05-26 15:20:24.362 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Rooms] AS [r]
+2026-05-26 15:20:24.434 +04:00 [INF] Executed DbCommand (20ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime2), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (Size = 300), @p6='?' (Size = 200), @p7='?' (Size = 2000), @p8='?' (DbType = DateTime2), @p9='?' (Size = 4000), @p10='?' (DbType = Guid), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime2), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (Size = 300), @p16='?' (Size = 200), @p17='?' (Size = 2000), @p18='?' (DbType = DateTime2), @p19='?' (Size = 4000), @p20='?' (DbType = Guid), @p21='?' (DbType = Int32), @p22='?' (DbType = DateTime2), @p23='?' (Size = 4000), @p24='?' (Size = 4000), @p25='?' (Size = 300), @p26='?' (Size = 200), @p27='?' (Size = 2000), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (DbType = Guid), @p31='?' (DbType = Int32), @p32='?' (DbType = DateTime2), @p33='?' (Size = 4000), @p34='?' (Size = 4000), @p35='?' (Size = 300), @p36='?' (Size = 200), @p37='?' (Size = 2000), @p38='?' (DbType = DateTime2), @p39='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [Rooms] USING (
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, 0),
+(@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, 1),
+(@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 2),
+(@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 3)) AS i ([Id], [Capacity], [CreatedAt], [CreatedBy], [Equipment], [Location], [Name], [Notes], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([Id], [Capacity], [CreatedAt], [CreatedBy], [Equipment], [Location], [Name], [Notes], [UpdatedAt], [UpdatedBy])
+VALUES (i.[Id], i.[Capacity], i.[CreatedAt], i.[CreatedBy], i.[Equipment], i.[Location], i.[Name], i.[Notes], i.[UpdatedAt], i.[UpdatedBy])
+OUTPUT INSERTED.[IsActive], INSERTED.[IsDeleted], i._Position;
+2026-05-26 15:20:24.441 +04:00 [INF] DatabaseSeeder: 4 room(s) seeded: Room 1, Room 2, Opera Studio, Main Stage.
+2026-05-26 15:20:24.454 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Repertoires] AS [r]
+2026-05-26 15:20:24.504 +04:00 [INF] Executed DbCommand (11ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 200), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 100), @p7='?' (Size = 200), @p8='?' (Size = 4000), @p9='?' (DbType = Date), @p10='?' (Size = 300), @p11='?' (DbType = DateTime2), @p12='?' (Size = 4000), @p13='?' (DbType = Guid), @p14='?' (DbType = Int32), @p15='?' (DbType = Int32), @p16='?' (Size = 200), @p17='?' (DbType = DateTime2), @p18='?' (Size = 4000), @p19='?' (Size = 100), @p20='?' (Size = 200), @p21='?' (Size = 4000), @p22='?' (DbType = Date), @p23='?' (Size = 300), @p24='?' (DbType = DateTime2), @p25='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [Repertoires] USING (
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, 0),
+(@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, 1)) AS i ([Id], [ActCount], [ApproximateDurationMinutes], [Composer], [CreatedAt], [CreatedBy], [Genre], [Librettist], [Notes], [PremiereDate], [Title], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([Id], [ActCount], [ApproximateDurationMinutes], [Composer], [CreatedAt], [CreatedBy], [Genre], [Librettist], [Notes], [PremiereDate], [Title], [UpdatedAt], [UpdatedBy])
+VALUES (i.[Id], i.[ActCount], i.[ApproximateDurationMinutes], i.[Composer], i.[CreatedAt], i.[CreatedBy], i.[Genre], i.[Librettist], i.[Notes], i.[PremiereDate], i.[Title], i.[UpdatedAt], i.[UpdatedBy])
+OUTPUT INSERTED.[IsActive], INSERTED.[IsDeleted], i._Position;
+2026-05-26 15:20:24.510 +04:00 [INF] DatabaseSeeder: 2 repertoire(s) seeded: Koroğlu, Otello.
+2026-05-26 15:20:24.523 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [RepertoireRoles] AS [r]
+2026-05-26 15:20:24.576 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 50), @p4='?' (Size = 1000), @p5='?' (DbType = Guid), @p6='?' (Size = 200), @p7='?' (Size = 100), @p8='?' (DbType = DateTime2), @p9='?' (Size = 4000), @p10='?' (DbType = Guid), @p11='?' (DbType = DateTime2), @p12='?' (Size = 4000), @p13='?' (Size = 50), @p14='?' (Size = 1000), @p15='?' (DbType = Guid), @p16='?' (Size = 200), @p17='?' (Size = 100), @p18='?' (DbType = DateTime2), @p19='?' (Size = 4000), @p20='?' (DbType = Guid), @p21='?' (DbType = DateTime2), @p22='?' (Size = 4000), @p23='?' (Size = 50), @p24='?' (Size = 1000), @p25='?' (DbType = Guid), @p26='?' (Size = 200), @p27='?' (Size = 100), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (DbType = Guid), @p31='?' (DbType = DateTime2), @p32='?' (Size = 4000), @p33='?' (Size = 50), @p34='?' (Size = 1000), @p35='?' (DbType = Guid), @p36='?' (Size = 200), @p37='?' (Size = 100), @p38='?' (DbType = DateTime2), @p39='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [RepertoireRoles] USING (
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, 0),
+(@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, 1),
+(@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 2),
+(@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 3)) AS i ([Id], [CreatedAt], [CreatedBy], [ImportanceTier], [Notes], [RepertoireId], [RoleName], [RoleType], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([Id], [CreatedAt], [CreatedBy], [ImportanceTier], [Notes], [RepertoireId], [RoleName], [RoleType], [UpdatedAt], [UpdatedBy])
+VALUES (i.[Id], i.[CreatedAt], i.[CreatedBy], i.[ImportanceTier], i.[Notes], i.[RepertoireId], i.[RoleName], i.[RoleType], i.[UpdatedAt], i.[UpdatedBy])
+OUTPUT INSERTED.[IsDeleted], i._Position;
+2026-05-26 15:20:24.582 +04:00 [INF] DatabaseSeeder: 4 repertoire role(s) seeded: Nigar (Soprano), Həsən xan (Baritone), Otello (Dramatic Tenor), Desdemona (Soprano).
+2026-05-26 15:20:24.584 +04:00 [INF] DatabaseSeeder: seed pipeline completed successfully.
+2026-05-26 15:20:24.589 +04:00 [INF] Theatre ERP API initialised. Listening for requests.
+2026-05-26 15:20:24.613 +04:00 [INF] RehearsalReminderWorker started. Polling every 15 minutes. Reminder window: 90–120 minutes before start.
+2026-05-26 15:20:24.768 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-26 15:20:24.769 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-26 15:20:24.823 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 15:20:24.824 +04:00 [INF] Hosting environment: Development
+2026-05-26 15:20:24.826 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-26 15:20:26.205 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-26 15:20:26.487 +04:00 [INF] HTTP GET /index.html responded 200 in 100.3143 ms
+2026-05-26 15:20:26.494 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-26 15:20:26.494 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-26 15:20:26.494 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-26 15:20:26.496 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 293.4604ms
+2026-05-26 15:20:26.504 +04:00 [INF] HTTP GET /index.js responded 200 in 2.9150 ms
+2026-05-26 15:20:26.518 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 23.4826ms
+2026-05-26 15:20:26.521 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 26.5584ms
+2026-05-26 15:20:26.585 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 90.6462ms
+2026-05-26 15:20:26.625 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-26 15:20:26.816 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 185.9856 ms
+2026-05-26 15:20:26.820 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 194.3551ms
+2026-05-26 15:20:54.858 +04:00 [INF] Executed DbCommand (55ms) [Parameters=[@windowStart='?' (DbType = DateTime2), @windowEnd='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[CancellationReason], [r].[ConductorId], [r].[CreatedAt], [r].[CreatedBy], [r].[EndTime], [r].[IsDeleted], [r].[Notes], [r].[RehearsalType], [r].[RepertoireId], [r].[RoomId], [r].[StartTime], [r].[Status], [r].[Title], [r].[UpdatedAt], [r].[UpdatedBy], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId], [s].[AddedAt], [s].[Attended], [s].[Notes], [s].[RepertoireRoleId], [s].[Id], [s].[AccessFailedCount], [s].[ConcurrencyStamp], [s].[CreatedAt], [s].[DeviceToken], [s].[Email], [s].[EmailConfirmed], [s].[FirstName], [s].[IsActive], [s].[IsDeleted], [s].[LastName], [s].[LockoutEnabled], [s].[LockoutEnd], [s].[NormalizedEmail], [s].[NormalizedUserName], [s].[PasswordHash], [s].[PhoneNumber], [s].[PhoneNumberConfirmed], [s].[RefreshToken], [s].[RefreshTokenExpiresAt], [s].[Role], [s].[SecurityStamp], [s].[Specialisation], [s].[TwoFactorEnabled], [s].[UpdatedAt], [s].[UserName], [u0].[AccessFailedCount], [u0].[ConcurrencyStamp], [u0].[CreatedAt], [u0].[DeviceToken], [u0].[Email], [u0].[EmailConfirmed], [u0].[FirstName], [u0].[IsActive], [u0].[IsDeleted], [u0].[LastName], [u0].[LockoutEnabled], [u0].[LockoutEnd], [u0].[NormalizedEmail], [u0].[NormalizedUserName], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[PhoneNumberConfirmed], [u0].[RefreshToken], [u0].[RefreshTokenExpiresAt], [u0].[Role], [u0].[SecurityStamp], [u0].[Specialisation], [u0].[TwoFactorEnabled], [u0].[UpdatedAt], [u0].[UserName], [r1].[Capacity], [r1].[CreatedAt], [r1].[CreatedBy], [r1].[Equipment], [r1].[IsActive], [r1].[IsDeleted], [r1].[Location], [r1].[Name], [r1].[Notes], [r1].[UpdatedAt], [r1].[UpdatedBy], [r3].[ActCount], [r3].[ApproximateDurationMinutes], [r3].[Composer], [r3].[CreatedAt], [r3].[CreatedBy], [r3].[Genre], [r3].[IsActive], [r3].[IsDeleted], [r3].[Librettist], [r3].[Notes], [r3].[PremiereDate], [r3].[Title], [r3].[UpdatedAt], [r3].[UpdatedBy]
+FROM [Rehearsals] AS [r]
+INNER JOIN (
+    SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [u0] ON [r].[ConductorId] = [u0].[Id]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[Capacity], [r0].[CreatedAt], [r0].[CreatedBy], [r0].[Equipment], [r0].[IsActive], [r0].[IsDeleted], [r0].[Location], [r0].[Name], [r0].[Notes], [r0].[UpdatedAt], [r0].[UpdatedBy]
+    FROM [Rooms] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [r1] ON [r].[RoomId] = [r1].[Id]
+INNER JOIN (
+    SELECT [r2].[Id], [r2].[ActCount], [r2].[ApproximateDurationMinutes], [r2].[Composer], [r2].[CreatedAt], [r2].[CreatedBy], [r2].[Genre], [r2].[IsActive], [r2].[IsDeleted], [r2].[Librettist], [r2].[Notes], [r2].[PremiereDate], [r2].[Title], [r2].[UpdatedAt], [r2].[UpdatedBy]
+    FROM [Repertoires] AS [r2]
+    WHERE [r2].[IsDeleted] = CAST(0 AS bit)
+) AS [r3] ON [r].[RepertoireId] = [r3].[Id]
+LEFT JOIN (
+    SELECT [r4].[RehearsalId], [r4].[UserId], [r4].[AddedAt], [r4].[Attended], [r4].[Notes], [r4].[RepertoireRoleId], [u2].[Id], [u2].[AccessFailedCount], [u2].[ConcurrencyStamp], [u2].[CreatedAt], [u2].[DeviceToken], [u2].[Email], [u2].[EmailConfirmed], [u2].[FirstName], [u2].[IsActive], [u2].[IsDeleted], [u2].[LastName], [u2].[LockoutEnabled], [u2].[LockoutEnd], [u2].[NormalizedEmail], [u2].[NormalizedUserName], [u2].[PasswordHash], [u2].[PhoneNumber], [u2].[PhoneNumberConfirmed], [u2].[RefreshToken], [u2].[RefreshTokenExpiresAt], [u2].[Role], [u2].[SecurityStamp], [u2].[Specialisation], [u2].[TwoFactorEnabled], [u2].[UpdatedAt], [u2].[UserName]
+    FROM [RehearsalParticipants] AS [r4]
+    INNER JOIN (
+        SELECT [u1].[Id], [u1].[AccessFailedCount], [u1].[ConcurrencyStamp], [u1].[CreatedAt], [u1].[DeviceToken], [u1].[Email], [u1].[EmailConfirmed], [u1].[FirstName], [u1].[IsActive], [u1].[IsDeleted], [u1].[LastName], [u1].[LockoutEnabled], [u1].[LockoutEnd], [u1].[NormalizedEmail], [u1].[NormalizedUserName], [u1].[PasswordHash], [u1].[PhoneNumber], [u1].[PhoneNumberConfirmed], [u1].[RefreshToken], [u1].[RefreshTokenExpiresAt], [u1].[Role], [u1].[SecurityStamp], [u1].[Specialisation], [u1].[TwoFactorEnabled], [u1].[UpdatedAt], [u1].[UserName]
+        FROM [Users] AS [u1]
+        WHERE [u1].[IsDeleted] = CAST(0 AS bit)
+    ) AS [u2] ON [r4].[UserId] = [u2].[Id]
+) AS [s] ON [r].[Id] = [s].[RehearsalId]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Status] = 2 AND [r].[IsDeleted] = CAST(0 AS bit) AND [r].[StartTime] >= @windowStart AND [r].[StartTime] <= @windowEnd
+ORDER BY [r].[Id], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId]
+2026-05-26 15:37:42.396 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 15:37:42.861 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 15:37:43.119 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 15:37:43.157 +04:00 [ERR] DatabaseSeeder: seed pipeline encountered an unrecoverable error.
+System.InvalidOperationException: An error was generated for warning 'Microsoft.EntityFrameworkCore.Migrations.PendingModelChangesWarning': The model for context 'TheatreDbContext' has pending changes. Add a new migration before updating the database. See https://aka.ms/efcore-docs-pending-changes. This exception can be suppressed or logged by passing event ID 'RelationalEventId.PendingModelChangesWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition`1.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, TParam arg)
+   at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.ValidateMigrations(Boolean useTransaction, String targetMigration)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Infrastructure\Data\Seed\DatabaseSeeder.cs:line 95
+2026-05-26 15:37:43.171 +04:00 [FTL] Theatre ERP API failed to start.
+System.InvalidOperationException: An error was generated for warning 'Microsoft.EntityFrameworkCore.Migrations.PendingModelChangesWarning': The model for context 'TheatreDbContext' has pending changes. Add a new migration before updating the database. See https://aka.ms/efcore-docs-pending-changes. This exception can be suppressed or logged by passing event ID 'RelationalEventId.PendingModelChangesWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition`1.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, TParam arg)
+   at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.ValidateMigrations(Boolean useTransaction, String targetMigration)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Infrastructure\Data\Seed\DatabaseSeeder.cs:line 95
+   at TheatreERP.Infrastructure.Data.Seed.DatabaseSeeder.SeedAsync(IServiceProvider serviceProvider) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.Infrastructure\Data\Seed\DatabaseSeeder.cs:line 110
+   at Program.<Main>$(String[] args) in C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI\Program.cs:line 127
+2026-05-26 15:41:54.399 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 15:41:54.874 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 15:41:55.335 +04:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 15:41:55.350 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-26 15:41:55.376 +04:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-26 15:41:55.436 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-26 15:41:55.456 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 15:41:55.460 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-26 15:41:55.473 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-26 15:41:55.485 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 15:41:55.489 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-26 15:41:55.494 +04:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 15:41:55.732 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:41:55.782 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:41:55.785 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:41:55.788 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:41:55.790 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 15:41:55.824 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:41:55.868 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:41:55.871 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 15:41:55.899 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Rooms] AS [r]
+2026-05-26 15:41:55.919 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Repertoires] AS [r]
+2026-05-26 15:41:55.932 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [RepertoireRoles] AS [r]
+2026-05-26 15:41:55.935 +04:00 [INF] DatabaseSeeder: seed pipeline completed successfully.
+2026-05-26 15:41:55.940 +04:00 [INF] Theatre ERP API initialised. Listening for requests.
+2026-05-26 15:41:55.963 +04:00 [INF] RehearsalReminderWorker started. Polling every 15 minutes. Reminder window: 90–120 minutes before start.
+2026-05-26 15:41:56.103 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-26 15:41:56.104 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-26 15:41:56.149 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 15:41:56.150 +04:00 [INF] Hosting environment: Development
+2026-05-26 15:41:56.152 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-26 15:41:56.835 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-26 15:41:57.042 +04:00 [INF] HTTP GET /index.html responded 200 in 75.9064 ms
+2026-05-26 15:41:57.049 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-26 15:41:57.049 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-26 15:41:57.050 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-26 15:41:57.051 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 218.5216ms
+2026-05-26 15:41:57.057 +04:00 [INF] HTTP GET /index.js responded 200 in 2.5562 ms
+2026-05-26 15:41:57.066 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 16.7813ms
+2026-05-26 15:41:57.067 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 18.4685ms
+2026-05-26 15:41:57.125 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 74.8466ms
+2026-05-26 15:41:57.156 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-26 15:41:57.318 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 157.6802 ms
+2026-05-26 15:41:57.321 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 164.5121ms
+2026-05-26 15:42:26.186 +04:00 [INF] Executed DbCommand (35ms) [Parameters=[@windowStart='?' (DbType = DateTime2), @windowEnd='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[CancellationReason], [r].[ConductorId], [r].[CreatedAt], [r].[CreatedBy], [r].[EndTime], [r].[IsDeleted], [r].[Notes], [r].[RehearsalType], [r].[RepertoireId], [r].[RoomId], [r].[StartTime], [r].[Status], [r].[Title], [r].[UpdatedAt], [r].[UpdatedBy], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId], [s].[AddedAt], [s].[Attended], [s].[Notes], [s].[RepertoireRoleId], [s].[Id], [s].[AccessFailedCount], [s].[ConcurrencyStamp], [s].[CreatedAt], [s].[DeviceToken], [s].[Email], [s].[EmailConfirmed], [s].[FirstName], [s].[IsActive], [s].[IsDeleted], [s].[IsFirstLogin], [s].[LastName], [s].[LockoutEnabled], [s].[LockoutEnd], [s].[NormalizedEmail], [s].[NormalizedUserName], [s].[PasswordHash], [s].[PhoneNumber], [s].[PhoneNumberConfirmed], [s].[RefreshToken], [s].[RefreshTokenExpiresAt], [s].[Role], [s].[SecurityStamp], [s].[Specialisation], [s].[TwoFactorEnabled], [s].[UpdatedAt], [s].[UserName], [u0].[AccessFailedCount], [u0].[ConcurrencyStamp], [u0].[CreatedAt], [u0].[DeviceToken], [u0].[Email], [u0].[EmailConfirmed], [u0].[FirstName], [u0].[IsActive], [u0].[IsDeleted], [u0].[IsFirstLogin], [u0].[LastName], [u0].[LockoutEnabled], [u0].[LockoutEnd], [u0].[NormalizedEmail], [u0].[NormalizedUserName], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[PhoneNumberConfirmed], [u0].[RefreshToken], [u0].[RefreshTokenExpiresAt], [u0].[Role], [u0].[SecurityStamp], [u0].[Specialisation], [u0].[TwoFactorEnabled], [u0].[UpdatedAt], [u0].[UserName], [r1].[Capacity], [r1].[CreatedAt], [r1].[CreatedBy], [r1].[Equipment], [r1].[IsActive], [r1].[IsDeleted], [r1].[Location], [r1].[Name], [r1].[Notes], [r1].[UpdatedAt], [r1].[UpdatedBy], [r3].[ActCount], [r3].[ApproximateDurationMinutes], [r3].[Composer], [r3].[CreatedAt], [r3].[CreatedBy], [r3].[Genre], [r3].[IsActive], [r3].[IsDeleted], [r3].[Librettist], [r3].[Notes], [r3].[PremiereDate], [r3].[Title], [r3].[UpdatedAt], [r3].[UpdatedBy]
+FROM [Rehearsals] AS [r]
+INNER JOIN (
+    SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [u0] ON [r].[ConductorId] = [u0].[Id]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[Capacity], [r0].[CreatedAt], [r0].[CreatedBy], [r0].[Equipment], [r0].[IsActive], [r0].[IsDeleted], [r0].[Location], [r0].[Name], [r0].[Notes], [r0].[UpdatedAt], [r0].[UpdatedBy]
+    FROM [Rooms] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [r1] ON [r].[RoomId] = [r1].[Id]
+INNER JOIN (
+    SELECT [r2].[Id], [r2].[ActCount], [r2].[ApproximateDurationMinutes], [r2].[Composer], [r2].[CreatedAt], [r2].[CreatedBy], [r2].[Genre], [r2].[IsActive], [r2].[IsDeleted], [r2].[Librettist], [r2].[Notes], [r2].[PremiereDate], [r2].[Title], [r2].[UpdatedAt], [r2].[UpdatedBy]
+    FROM [Repertoires] AS [r2]
+    WHERE [r2].[IsDeleted] = CAST(0 AS bit)
+) AS [r3] ON [r].[RepertoireId] = [r3].[Id]
+LEFT JOIN (
+    SELECT [r4].[RehearsalId], [r4].[UserId], [r4].[AddedAt], [r4].[Attended], [r4].[Notes], [r4].[RepertoireRoleId], [u2].[Id], [u2].[AccessFailedCount], [u2].[ConcurrencyStamp], [u2].[CreatedAt], [u2].[DeviceToken], [u2].[Email], [u2].[EmailConfirmed], [u2].[FirstName], [u2].[IsActive], [u2].[IsDeleted], [u2].[IsFirstLogin], [u2].[LastName], [u2].[LockoutEnabled], [u2].[LockoutEnd], [u2].[NormalizedEmail], [u2].[NormalizedUserName], [u2].[PasswordHash], [u2].[PhoneNumber], [u2].[PhoneNumberConfirmed], [u2].[RefreshToken], [u2].[RefreshTokenExpiresAt], [u2].[Role], [u2].[SecurityStamp], [u2].[Specialisation], [u2].[TwoFactorEnabled], [u2].[UpdatedAt], [u2].[UserName]
+    FROM [RehearsalParticipants] AS [r4]
+    INNER JOIN (
+        SELECT [u1].[Id], [u1].[AccessFailedCount], [u1].[ConcurrencyStamp], [u1].[CreatedAt], [u1].[DeviceToken], [u1].[Email], [u1].[EmailConfirmed], [u1].[FirstName], [u1].[IsActive], [u1].[IsDeleted], [u1].[IsFirstLogin], [u1].[LastName], [u1].[LockoutEnabled], [u1].[LockoutEnd], [u1].[NormalizedEmail], [u1].[NormalizedUserName], [u1].[PasswordHash], [u1].[PhoneNumber], [u1].[PhoneNumberConfirmed], [u1].[RefreshToken], [u1].[RefreshTokenExpiresAt], [u1].[Role], [u1].[SecurityStamp], [u1].[Specialisation], [u1].[TwoFactorEnabled], [u1].[UpdatedAt], [u1].[UserName]
+        FROM [Users] AS [u1]
+        WHERE [u1].[IsDeleted] = CAST(0 AS bit)
+    ) AS [u2] ON [r4].[UserId] = [u2].[Id]
+) AS [s] ON [r].[Id] = [s].[RehearsalId]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Status] = 2 AND [r].[IsDeleted] = CAST(0 AS bit) AND [r].[StartTime] >= @windowStart AND [r].[StartTime] <= @windowEnd
+ORDER BY [r].[Id], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId]
+2026-05-26 16:05:45.864 +04:00 [INF] User profile is available. Using 'C:\Users\Lenovo\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-26 16:05:46.301 +04:00 [WRN] Entity 'Rehearsal' has a global query filter defined and is the required end of a relationship with the entity 'RehearsalParticipant'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-05-26 16:05:46.739 +04:00 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 16:05:46.752 +04:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-26 16:05:46.782 +04:00 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2026-05-26 16:05:46.839 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2026-05-26 16:05:46.857 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-05-26 16:05:46.860 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-05-26 16:05:46.874 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-05-26 16:05:46.885 +04:00 [INF] No migrations were applied. The database is already up to date.
+2026-05-26 16:05:46.891 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2026-05-26 16:05:46.896 +04:00 [INF] DatabaseSeeder: starting seed pipeline.
+2026-05-26 16:05:47.124 +04:00 [INF] Executed DbCommand (15ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 16:05:47.181 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 16:05:47.185 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 16:05:47.187 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 16:05:47.191 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Roles] AS [r]
+WHERE [r].[NormalizedName] = @normalizedName
+2026-05-26 16:05:47.231 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 16:05:47.282 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 16:05:47.285 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@normalizedEmail='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+FROM [Users] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[NormalizedEmail] = @normalizedEmail
+2026-05-26 16:05:47.310 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Rooms] AS [r]
+2026-05-26 16:05:47.328 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [Repertoires] AS [r]
+2026-05-26 16:05:47.344 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id]
+FROM [RepertoireRoles] AS [r]
+2026-05-26 16:05:47.347 +04:00 [INF] DatabaseSeeder: seed pipeline completed successfully.
+2026-05-26 16:05:47.353 +04:00 [INF] Theatre ERP API initialised. Listening for requests.
+2026-05-26 16:05:47.377 +04:00 [INF] RehearsalReminderWorker started. Polling every 15 minutes. Reminder window: 90–120 minutes before start.
+2026-05-26 16:05:47.513 +04:00 [INF] Now listening on: https://localhost:61508
+2026-05-26 16:05:47.514 +04:00 [INF] Now listening on: http://localhost:61509
+2026-05-26 16:05:47.557 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-26 16:05:47.558 +04:00 [INF] Hosting environment: Development
+2026-05-26 16:05:47.559 +04:00 [INF] Content root path: C:\Users\Lenovo\OneDrive\Desktop\TheatreERP\src\TheatreERP.WebAPI
+2026-05-26 16:05:48.238 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.html - null null
+2026-05-26 16:05:48.503 +04:00 [INF] HTTP GET /index.html responded 200 in 100.9789 ms
+2026-05-26 16:05:48.511 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - null null
+2026-05-26 16:05:48.514 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/_vs/browserLink - null null
+2026-05-26 16:05:48.514 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/index.js - null null
+2026-05-26 16:05:48.515 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.html - 200 null text/html;charset=utf-8 278.7786ms
+2026-05-26 16:05:48.532 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 20.4036ms
+2026-05-26 16:05:48.534 +04:00 [INF] HTTP GET /index.js responded 200 in 3.7786 ms
+2026-05-26 16:05:48.546 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/index.js - 200 null application/javascript;charset=utf-8 32.375ms
+2026-05-26 16:05:48.608 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/_vs/browserLink - 200 null text/javascript; charset=UTF-8 94.0374ms
+2026-05-26 16:05:48.639 +04:00 [INF] Request starting HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - null null
+2026-05-26 16:05:48.845 +04:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 201.6374 ms
+2026-05-26 16:05:48.850 +04:00 [INF] Request finished HTTP/2 GET https://localhost:61508/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 211.4146ms
+2026-05-26 16:06:17.706 +04:00 [INF] Executed DbCommand (39ms) [Parameters=[@windowStart='?' (DbType = DateTime2), @windowEnd='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[CancellationReason], [r].[ConductorId], [r].[CreatedAt], [r].[CreatedBy], [r].[EndTime], [r].[IsDeleted], [r].[Notes], [r].[RehearsalType], [r].[RepertoireId], [r].[RoomId], [r].[StartTime], [r].[Status], [r].[Title], [r].[UpdatedAt], [r].[UpdatedBy], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId], [s].[AddedAt], [s].[Attended], [s].[Notes], [s].[RepertoireRoleId], [s].[Id], [s].[AccessFailedCount], [s].[ConcurrencyStamp], [s].[CreatedAt], [s].[DeviceToken], [s].[Email], [s].[EmailConfirmed], [s].[FirstName], [s].[IsActive], [s].[IsDeleted], [s].[IsFirstLogin], [s].[LastName], [s].[LockoutEnabled], [s].[LockoutEnd], [s].[NormalizedEmail], [s].[NormalizedUserName], [s].[PasswordHash], [s].[PhoneNumber], [s].[PhoneNumberConfirmed], [s].[RefreshToken], [s].[RefreshTokenExpiresAt], [s].[Role], [s].[SecurityStamp], [s].[Specialisation], [s].[TwoFactorEnabled], [s].[UpdatedAt], [s].[UserName], [u0].[AccessFailedCount], [u0].[ConcurrencyStamp], [u0].[CreatedAt], [u0].[DeviceToken], [u0].[Email], [u0].[EmailConfirmed], [u0].[FirstName], [u0].[IsActive], [u0].[IsDeleted], [u0].[IsFirstLogin], [u0].[LastName], [u0].[LockoutEnabled], [u0].[LockoutEnd], [u0].[NormalizedEmail], [u0].[NormalizedUserName], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[PhoneNumberConfirmed], [u0].[RefreshToken], [u0].[RefreshTokenExpiresAt], [u0].[Role], [u0].[SecurityStamp], [u0].[Specialisation], [u0].[TwoFactorEnabled], [u0].[UpdatedAt], [u0].[UserName], [r1].[Capacity], [r1].[CreatedAt], [r1].[CreatedBy], [r1].[Equipment], [r1].[IsActive], [r1].[IsDeleted], [r1].[Location], [r1].[Name], [r1].[Notes], [r1].[UpdatedAt], [r1].[UpdatedBy], [r3].[ActCount], [r3].[ApproximateDurationMinutes], [r3].[Composer], [r3].[CreatedAt], [r3].[CreatedBy], [r3].[Genre], [r3].[IsActive], [r3].[IsDeleted], [r3].[Librettist], [r3].[Notes], [r3].[PremiereDate], [r3].[Title], [r3].[UpdatedAt], [r3].[UpdatedBy]
+FROM [Rehearsals] AS [r]
+INNER JOIN (
+    SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[DeviceToken], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[IsActive], [u].[IsDeleted], [u].[IsFirstLogin], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[RefreshToken], [u].[RefreshTokenExpiresAt], [u].[Role], [u].[SecurityStamp], [u].[Specialisation], [u].[TwoFactorEnabled], [u].[UpdatedAt], [u].[UserName]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [u0] ON [r].[ConductorId] = [u0].[Id]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[Capacity], [r0].[CreatedAt], [r0].[CreatedBy], [r0].[Equipment], [r0].[IsActive], [r0].[IsDeleted], [r0].[Location], [r0].[Name], [r0].[Notes], [r0].[UpdatedAt], [r0].[UpdatedBy]
+    FROM [Rooms] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [r1] ON [r].[RoomId] = [r1].[Id]
+INNER JOIN (
+    SELECT [r2].[Id], [r2].[ActCount], [r2].[ApproximateDurationMinutes], [r2].[Composer], [r2].[CreatedAt], [r2].[CreatedBy], [r2].[Genre], [r2].[IsActive], [r2].[IsDeleted], [r2].[Librettist], [r2].[Notes], [r2].[PremiereDate], [r2].[Title], [r2].[UpdatedAt], [r2].[UpdatedBy]
+    FROM [Repertoires] AS [r2]
+    WHERE [r2].[IsDeleted] = CAST(0 AS bit)
+) AS [r3] ON [r].[RepertoireId] = [r3].[Id]
+LEFT JOIN (
+    SELECT [r4].[RehearsalId], [r4].[UserId], [r4].[AddedAt], [r4].[Attended], [r4].[Notes], [r4].[RepertoireRoleId], [u2].[Id], [u2].[AccessFailedCount], [u2].[ConcurrencyStamp], [u2].[CreatedAt], [u2].[DeviceToken], [u2].[Email], [u2].[EmailConfirmed], [u2].[FirstName], [u2].[IsActive], [u2].[IsDeleted], [u2].[IsFirstLogin], [u2].[LastName], [u2].[LockoutEnabled], [u2].[LockoutEnd], [u2].[NormalizedEmail], [u2].[NormalizedUserName], [u2].[PasswordHash], [u2].[PhoneNumber], [u2].[PhoneNumberConfirmed], [u2].[RefreshToken], [u2].[RefreshTokenExpiresAt], [u2].[Role], [u2].[SecurityStamp], [u2].[Specialisation], [u2].[TwoFactorEnabled], [u2].[UpdatedAt], [u2].[UserName]
+    FROM [RehearsalParticipants] AS [r4]
+    INNER JOIN (
+        SELECT [u1].[Id], [u1].[AccessFailedCount], [u1].[ConcurrencyStamp], [u1].[CreatedAt], [u1].[DeviceToken], [u1].[Email], [u1].[EmailConfirmed], [u1].[FirstName], [u1].[IsActive], [u1].[IsDeleted], [u1].[IsFirstLogin], [u1].[LastName], [u1].[LockoutEnabled], [u1].[LockoutEnd], [u1].[NormalizedEmail], [u1].[NormalizedUserName], [u1].[PasswordHash], [u1].[PhoneNumber], [u1].[PhoneNumberConfirmed], [u1].[RefreshToken], [u1].[RefreshTokenExpiresAt], [u1].[Role], [u1].[SecurityStamp], [u1].[Specialisation], [u1].[TwoFactorEnabled], [u1].[UpdatedAt], [u1].[UserName]
+        FROM [Users] AS [u1]
+        WHERE [u1].[IsDeleted] = CAST(0 AS bit)
+    ) AS [u2] ON [r4].[UserId] = [u2].[Id]
+) AS [s] ON [r].[Id] = [s].[RehearsalId]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Status] = 2 AND [r].[IsDeleted] = CAST(0 AS bit) AND [r].[StartTime] >= @windowStart AND [r].[StartTime] <= @windowEnd
+ORDER BY [r].[Id], [u0].[Id], [r1].[Id], [r3].[Id], [s].[RehearsalId], [s].[UserId]

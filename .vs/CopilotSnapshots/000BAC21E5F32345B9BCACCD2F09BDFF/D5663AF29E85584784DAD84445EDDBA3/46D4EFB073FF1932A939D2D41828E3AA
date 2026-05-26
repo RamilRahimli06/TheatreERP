@@ -1,0 +1,26 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using QuestPDF.Infrastructure;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Infrastructure.PDF;
+
+namespace TheatreERP.WebAPI.Extensions;
+
+/// <summary>
+/// Extension methods for configuring PDF services (QuestPDF).
+/// </summary>
+public static class PdfExtensions
+{
+    /// <summary>
+    /// Registers QuestPDF with Community License and registers the PDF service.
+    /// </summary>
+    public static IServiceCollection AddPdfServices(this IServiceCollection services)
+    {
+        // Register QuestPDF with Community License
+        QuestPDF.Settings.License.SetLicense(LicenseType.Community);
+
+        // Register the PDF service implementation
+        services.AddScoped<IPdfService, RehearsalSchedulePdfService>();
+
+        return services;
+    }
+}

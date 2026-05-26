@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "TheatreERP.WebAPI": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:61508;http://localhost:61509"
+    }
+  }
+}

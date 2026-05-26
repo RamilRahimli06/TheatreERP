@@ -1,0 +1,237 @@
+﻿using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using Serilog;
+using TheatreERP.Application;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Infrastructure;
+using TheatreERP.Infrastructure.DependencyInjection;
+using TheatreERP.WebAPI.Extensions;
+using TheatreERP.WebAPI.Middleware;
+using TheatreERP.WebAPI.Services;
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Bootstrap Serilog early so startup errors are captured.
+// ═════════════════════════════════════════════════════════════════════════════
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
+
+try
+{
+    Log.Information("Theatre ERP API starting…");
+
+    var builder = WebApplication.CreateBuilder(args);
+
+    // ── Serilog ───────────────────────────────────────────────────────────────
+    builder.Host.UseSerilog((ctx, services, config) =>
+        config
+            .ReadFrom.Configuration(ctx.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.Console()
+            .WriteTo.File(
+                path:           "logs/theatre-erp-.log",
+                rollingInterval: RollingInterval.Day,
+                retainedFileCountLimit: 30));
+
+    // ── Layer registrations ───────────────────────────────────────────────────
+    builder.Services.AddApplication();
+    builder.Services.AddInfrastructure(builder.Configuration);
+
+    // ── HttpContext + ICurrentUser ────────────────────────────────────────────
+    builder.Services.AddHttpContextAccessor();
+    builder.Services.AddScoped<ICurrentUser, CurrentUserService>();
+
+    // ── Controllers + JSON ────────────────────────────────────────────────────
+    builder.Services
+        .AddControllers()
+        .AddJsonOptions(opts =>
+        {
+            opts.JsonSerializerOptions.Converters.Add(
+                new System.Text.Json.Serialization.JsonStringEnumConverter());
+            opts.JsonSerializerOptions.DefaultIgnoreCondition =
+                System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
+        });
+
+    // ── Swagger ───────────────────────────────────────────────────────────────
+    builder.Services.AddSwaggerWithJwt();
+
+    // ── SignalR  (production-grade options + JSON protocol) ───────────────────
+    builder.Services.AddSignalRWithOptions();
+
+    // ── CORS  – must allow credentials for SignalR WebSockets ─────────────────
+    var allowedOrigins = builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? Array.Empty<string>();
+
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("DefaultCorsPolicy", policy =>
+            policy
+                .WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials());     // required for SignalR
+
+        options.AddPolicy("SwaggerPolicy", policy =>
+            policy
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod());
+    });
+
+    // ── Rate Limiting ─────────────────────────────────────────────────────────
+    var permitLimit   = builder.Configuration.GetValue("RateLimiting:PermitLimit",  100);
+    var windowSeconds = builder.Configuration.GetValue("RateLimiting:WindowSeconds", 60);
+
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.AddFixedWindowLimiter("GlobalFixedWindow", o =>
+        {
+            o.PermitLimit          = permitLimit;
+            o.Window               = TimeSpan.FromSeconds(windowSeconds);
+            o.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            o.QueueLimit           = 5;
+        });
+
+        options.AddFixedWindowLimiter("AuthRateLimit", o =>
+        {
+            o.PermitLimit = 10;
+            o.Window      = TimeSpan.FromMinutes(1);
+            o.QueueLimit  = 0;
+        });
+
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    });
+
+    // ── Firebase Cloud Messaging ──────────────────────────────────────────────
+    // Reads credential path from "Firebase:CredentialFilePath" in appsettings.
+    // Falls back to Application Default Credentials on GCP / Cloud Run.
+    // Falls back to NullNotificationService when no credential is configured.
+    builder.Services.AddFirebaseNotifications(builder.Configuration);
+
+    // ── QuestPDF Rehearsal Schedule PDF export ────────────────────────────────
+    // Configures QuestPDF Community licence and registers IPdfService.
+    builder.Services.AddPdfServices();
+
+    // ── Health checks ─────────────────────────────────────────────────────────
+    builder.Services.AddHealthChecks();
+
+    // ═════════════════════════════════════════════════════════════════════════
+    // Build
+    // ═════════════════════════════════════════════════════════════════════════
+    var app = builder.Build();
+
+    // ── 1. Global exception handler ───────────────────────────────────────────
+    app.UseGlobalExceptionHandler();
+
+    // ── 2. HTTPS redirect ─────────────────────────────────────────────────────
+    app.UseHttpsRedirection();
+
+    // ── 3. Serilog request logging ────────────────────────────────────────────
+    app.UseSerilogRequestLogging(opts =>
+    {
+        opts.MessageTemplate =
+            "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+    });
+
+    // ── 4. Swagger UI ─────────────────────────────────────────────────────────
+    app.UseSwaggerWithUi();
+
+    // ── 5. CORS  (must come before auth middleware and before MapHub) ─────────
+    app.UseCors(app.Environment.IsDevelopment() ? "SwaggerPolicy" : "DefaultCorsPolicy");
+
+    // ── 6. Rate Limiting ──────────────────────────────────────────────────────
+    app.UseRateLimiter();
+
+    // ── 7. Auth pipeline ──────────────────────────────────────────────────────
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    // ── 8. Map REST controllers ───────────────────────────────────────────────
+    app.MapControllers()
+        .RequireRateLimiting("GlobalFixedWindow");
+
+    // ── 9. Map SignalR hub  ───────────────────────────────────────────────────
+    // JWT tokens passed via ?access_token=… are accepted for WebSocket/SSE.
+    // The hub itself is decorated with [Authorize] for additional enforcement.
+    app.MapRehearsalHub();
+
+    // ── 10. Health endpoint ───────────────────────────────────────────────────
+    app.MapHealthChecks("/health");
+
+    // ── 11. Seed (development only) ───────────────────────────────────────────
+    if (app.Environment.IsDevelopment())
+        await SeedDatabaseAsync(app);
+
+    await app.RunAsync();
+}
+catch (Exception ex) when (ex is not HostAbortedException)
+{
+    Log.Fatal(ex, "Theatre ERP API failed to start.");
+    throw;
+}
+finally
+{
+    await Log.CloseAndFlushAsync();
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Database seed helper
+// ═════════════════════════════════════════════════════════════════════════════
+
+static async Task SeedDatabaseAsync(WebApplication app)
+{
+    using var scope    = app.Services.CreateScope();
+    var services       = scope.ServiceProvider;
+
+    try
+    {
+        var context = services
+            .GetRequiredService<TheatreERP.Infrastructure.Data.TheatreDbContext>();
+        await context.Database.MigrateAsync();
+
+        var roleManager = services.GetRequiredService<
+            Microsoft.AspNetCore.Identity.RoleManager<
+                Microsoft.AspNetCore.Identity.IdentityRole>>();
+
+        foreach (var roleName in Enum.GetNames<TheatreERP.Domain.Enums.UserRole>())
+        {
+            if (!await roleManager.RoleExistsAsync(roleName))
+                await roleManager.CreateAsync(
+                    new Microsoft.AspNetCore.Identity.IdentityRole(roleName));
+        }
+
+        var userManager = services.GetRequiredService<
+            Microsoft.AspNetCore.Identity.UserManager<
+                TheatreERP.Domain.Entities.AppUser>>();
+
+        const string adminEmail    = "admin@theatre-erp.com";
+        const string adminPassword = "Admin@Theatre1!";
+
+        if (await userManager.FindByEmailAsync(adminEmail) is null)
+        {
+            var admin = new TheatreERP.Domain.Entities.AppUser
+            {
+                FirstName = "System",
+                LastName  = "Administrator",
+                Email     = adminEmail,
+                UserName  = adminEmail,
+                Role      = TheatreERP.Domain.Enums.UserRole.Administrator,
+                IsActive  = true
+            };
+
+            var result = await userManager.CreateAsync(admin, adminPassword);
+            if (result.Succeeded)
+                await userManager.AddToRoleAsync(admin, "Administrator");
+        }
+
+        Log.Information("Database migration and seed completed.");
+    }
+    catch (Exception ex)
+    {
+        Log.Error(ex, "Error seeding the database.");
+    }
+}
+
+public partial class Program { }

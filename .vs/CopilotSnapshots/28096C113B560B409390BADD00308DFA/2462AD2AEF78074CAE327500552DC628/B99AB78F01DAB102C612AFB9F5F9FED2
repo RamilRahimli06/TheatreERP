@@ -1,0 +1,149 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Application.DTOs;
+using TheatreERP.Domain.Entities;
+using TheatreERP.Domain.Exceptions;
+using TheatreERP.Infrastructure.JWT;
+
+namespace TheatreERP.Infrastructure.Identity;
+
+/// <summary>
+/// Implements <see cref="IAuthService"/> using ASP.NET Core Identity and a
+/// custom <see cref="IJwtTokenGenerator"/>.
+/// Handles login, registration, token refresh, and logout.
+/// </summary>
+public sealed class AuthService : IAuthService
+{
+    private readonly UserManager<AppUser>  _userManager;
+    private readonly IJwtTokenGenerator    _jwtGenerator;
+    private readonly IMapper               _mapper;
+    private readonly JwtSettings           _jwtSettings;
+
+    public AuthService(
+        UserManager<AppUser> userManager,
+        IJwtTokenGenerator   jwtGenerator,
+        IMapper              mapper,
+        IOptions<JwtSettings> jwtSettings)
+    {
+        _userManager  = userManager;
+        _jwtGenerator = jwtGenerator;
+        _mapper       = mapper;
+        _jwtSettings  = jwtSettings.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<TokenResponse> LoginAsync(LoginRequest request, CancellationToken ct = default)
+    {
+        var user = await _userManager.FindByEmailAsync(request.Email)
+            ?? throw new BusinessRuleException("Invalid email or password.");
+
+        if (!user.IsActive)
+            throw new BusinessRuleException("This account has been deactivated.");
+
+        if (!await _userManager.CheckPasswordAsync(user, request.Password))
+            throw new BusinessRuleException("Invalid email or password.");
+
+        return await IssueTokenPairAsync(user);
+    }
+
+    /// <inheritdoc/>
+    public async Task<UserDto> RegisterAsync(RegisterRequest request, CancellationToken ct = default)
+    {
+        if (await _userManager.FindByEmailAsync(request.Email) is not null)
+            throw new BusinessRuleException($"Email '{request.Email}' is already registered.");
+
+        var user = new AppUser
+        {
+            FirstName     = request.FirstName,
+            LastName      = request.LastName,
+            Email         = request.Email,
+            UserName      = request.Email,
+            Role          = request.Role,
+            Specialisation = request.Specialisation,
+            CreatedAt     = DateTime.UtcNow
+        };
+
+        var result = await _userManager.CreateAsync(user, request.Password);
+
+        if (!result.Succeeded)
+        {
+            var errors = result.Errors
+                .ToDictionary(e => e.Code, e => new[] { e.Description });
+            throw new ValidationException(errors);
+        }
+
+        // Sync Identity role for policy evaluation
+        await _userManager.AddToRoleAsync(user, request.Role.ToString());
+
+        return _mapper.Map<UserDto>(user);
+    }
+
+    /// <inheritdoc/>
+    public async Task<TokenResponse> RefreshTokenAsync(
+        RefreshTokenRequest request, CancellationToken ct = default)
+    {
+        var user = await FindUserByRefreshTokenAsync(request.RefreshToken)
+            ?? throw new BusinessRuleException("Refresh token is invalid or has expired.");
+
+        if (user.RefreshTokenExpiresAt < DateTime.UtcNow)
+            throw new BusinessRuleException("Refresh token has expired. Please log in again.");
+
+        return await IssueTokenPairAsync(user);
+    }
+
+    /// <inheritdoc/>
+    public async Task LogoutAsync(string userId, CancellationToken ct = default)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null) return;
+
+        user.RefreshToken          = null;
+        user.RefreshTokenExpiresAt = null;
+        await _userManager.UpdateAsync(user);
+    }
+
+    // ---- Private helpers ----
+
+    private async Task<TokenResponse> IssueTokenPairAsync(AppUser user)
+    {
+        var accessToken  = _jwtGenerator.GenerateToken(user.Id, user.Email!, user.Role.ToString());
+        var refreshToken = _jwtGenerator.GenerateRefreshToken();
+        var expiresAt    = _jwtGenerator.GetAccessTokenExpiry();
+
+        // Persist the new refresh token
+        user.RefreshToken          = refreshToken;
+        user.RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpiryDays);
+        await _userManager.UpdateAsync(user);
+
+        return new TokenResponse(
+            accessToken,
+            refreshToken,
+            expiresAt,
+            _mapper.Map<UserDto>(user));
+    }
+
+    private async Task<AppUser?> FindUserByRefreshTokenAsync(string refreshToken)
+    {
+        // Lookup by refresh token value – EF Core scans the Users table.
+        var users = await _userManager.GetUsersInRoleAsync("Artist");  // broad warm-up; actual search below
+        return (await _userManager.Users
+            .ToListAsync())
+            .FirstOrDefault(u => u.RefreshToken == refreshToken);
+    }
+}
+
+// EF Core ToListAsync extension used above
+file static class QueryableExtensions
+{
+    public static System.Threading.Tasks.Task<System.Collections.Generic.List<T>> ToListAsync<T>(
+        this Microsoft.EntityFrameworkCore.IQueryable<T> source)
+        => Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync(source);
+
+    public static System.Threading.Tasks.Task<System.Collections.Generic.List<T>> ToListAsync<T>(
+        this System.Linq.IQueryable<T> source)
+        => Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions
+            .ToListAsync(source as Microsoft.EntityFrameworkCore.IQueryable<T>
+                ?? throw new InvalidCastException("Source is not an EF Core IQueryable."));
+}

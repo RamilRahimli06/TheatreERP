@@ -1,0 +1,63 @@
+﻿using AutoMapper;
+using FluentValidation;
+using MediatR;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Application.Common.Models;
+using TheatreERP.Application.DTOs;
+using TheatreERP.Domain.Entities;
+using TheatreERP.Domain.Exceptions;
+using TheatreERP.Domain.Interfaces;
+
+namespace TheatreERP.Application.Features.Rehearsals.Commands;
+
+public record ApproveRehearsalCommand(Guid RehearsalId) : IRequest<ApiResponse<RehearsalDto>>;
+
+public sealed class ApproveRehearsalCommandHandler : IRequestHandler<ApproveRehearsalCommand, ApiResponse<RehearsalDto>>
+{
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+
+    public ApproveRehearsalCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper     = mapper;
+    }
+
+    public async Task<ApiResponse<RehearsalDto>> Handle(ApproveRehearsalCommand command, CancellationToken ct)
+    {
+        var rehearsal = await _unitOfWork.Rehearsals.GetByIdAsync(command.RehearsalId, ct)
+            ?? throw new NotFoundException(nameof(Rehearsal), command.RehearsalId);
+
+        rehearsal.Approve();
+        rehearsal.UpdatedAt = DateTime.UtcNow;
+
+        await _unitOfWork.Rehearsals.UpdateAsync(rehearsal, ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+
+        var updated = await _unitOfWork.Rehearsals.GetWithParticipantsAsync(rehearsal.Id, ct);
+        return ApiResponse<RehearsalDto>.Success(_mapper.Map<RehearsalDto>(updated));
+    }
+}
+
+public record RejectRehearsalCommand(Guid RehearsalId, string Reason) : IRequest<ApiResponse>;
+
+public sealed class RejectRehearsalCommandHandler : IRequestHandler<RejectRehearsalCommand, ApiResponse>
+{
+    private readonly IUnitOfWork _unitOfWork;
+
+    public RejectRehearsalCommandHandler(IUnitOfWork unitOfWork) => _unitOfWork = unitOfWork;
+
+    public async Task<ApiResponse> Handle(RejectRehearsalCommand command, CancellationToken ct)
+    {
+        var rehearsal = await _unitOfWork.Rehearsals.GetByIdAsync(command.RehearsalId, ct)
+            ?? throw new NotFoundException(nameof(Rehearsal), command.RehearsalId);
+
+        rehearsal.Reject(command.Reason);
+        rehearsal.UpdatedAt = DateTime.UtcNow;
+
+        await _unitOfWork.Rehearsals.UpdateAsync(rehearsal, ct);
+        await _unitOfWork.SaveChangesAsync(ct);
+
+        return ApiResponse.Success("Rehearsal rejected.");
+    }
+}

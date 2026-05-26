@@ -1,0 +1,47 @@
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using TheatreERP.Application;
+using TheatreERP.Application.Common.Interfaces;
+using TheatreERP.Infrastructure.Data;
+using TheatreERP.Infrastructure.JWT;
+using TheatreERP.Infrastructure.Repositories;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add framework services
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Register Application-layer services
+builder.Services.AddApplication();
+
+// Bind JWT settings
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection(JwtSettings.SectionName));
+
+// Infrastructure services (concrete registrations)
+builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+builder.Services.AddScoped<IAuthService, TheatreERP.Infrastructure.Identity.AuthService>();
+
+// Repositories & UnitOfWork
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IRehearsalRepository, RehearsalRepository>();
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
