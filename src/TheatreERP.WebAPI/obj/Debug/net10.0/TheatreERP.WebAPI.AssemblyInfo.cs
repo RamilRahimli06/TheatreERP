@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TheatreERP.WebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83bc529ef3c3b294c7066ff184b9faab3e2c4b80")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19e2754002e04aaad2302b69a63ec36bd1211258")]
 [assembly: System.Reflection.AssemblyProductAttribute("TheatreERP.WebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TheatreERP.WebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

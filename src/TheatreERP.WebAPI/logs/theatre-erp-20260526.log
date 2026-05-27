@@ -1584,3 +1584,41 @@ LEFT JOIN (
 ) AS s ON r."Id" = s."RehearsalId"
 WHERE NOT (r."IsDeleted") AND r."Status" = 2 AND NOT (r."IsDeleted") AND r."StartTime" >= @__windowStart_0 AND r."StartTime" <= @__windowEnd_1
 ORDER BY r."Id", u0."Id", r1."Id", r3."Id", s."RehearsalId", s."UserId"
+2026-05-26 13:55:36.341 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.html - null null
+2026-05-26 13:55:36.342 +00:00 [INF] HTTP GET /index.html responded 200 in 0.9092 ms
+2026-05-26 13:55:36.342 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.html - 200 null text/html;charset=utf-8 1.3466ms
+2026-05-26 13:55:36.787 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.js - null null
+2026-05-26 13:55:36.788 +00:00 [INF] HTTP GET /index.js responded 200 in 0.4402 ms
+2026-05-26 13:55:36.789 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/index.js - 200 null application/javascript;charset=utf-8 1.828ms
+2026-05-26 13:55:37.079 +00:00 [INF] Request starting HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger/v1/swagger.json - null null
+2026-05-26 13:55:37.103 +00:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 23.3506 ms
+2026-05-26 13:55:37.104 +00:00 [INF] Request finished HTTP/1.1 GET http://45f355c0-8afd-4013-9bcd-a9c3f460d5b9-00-9a2rhp24q94p.pike.replit.dev/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 24.6516ms
+2026-05-26 14:03:03.176 +00:00 [INF] Executed DbCommand (5ms) [Parameters=[@__windowStart_0='?' (DbType = DateTime), @__windowEnd_1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CancellationReason", r."ConductorId", r."CreatedAt", r."CreatedBy", r."EndTime", r."IsDeleted", r."Notes", r."RehearsalType", r."RepertoireId", r."RoomId", r."StartTime", r."Status", r."Title", r."UpdatedAt", r."UpdatedBy", u0."Id", r1."Id", r3."Id", s."RehearsalId", s."UserId", s."AddedAt", s."Attended", s."Notes", s."RepertoireRoleId", s."Id", s."AccessFailedCount", s."ConcurrencyStamp", s."CreatedAt", s."DeviceToken", s."Email", s."EmailConfirmed", s."FirstName", s."IsActive", s."IsDeleted", s."IsFirstLogin", s."LastName", s."LockoutEnabled", s."LockoutEnd", s."NormalizedEmail", s."NormalizedUserName", s."PasswordHash", s."PhoneNumber", s."PhoneNumberConfirmed", s."RefreshToken", s."RefreshTokenExpiresAt", s."Role", s."SecurityStamp", s."Specialisation", s."TwoFactorEnabled", s."UpdatedAt", s."UserName", u0."AccessFailedCount", u0."ConcurrencyStamp", u0."CreatedAt", u0."DeviceToken", u0."Email", u0."EmailConfirmed", u0."FirstName", u0."IsActive", u0."IsDeleted", u0."IsFirstLogin", u0."LastName", u0."LockoutEnabled", u0."LockoutEnd", u0."NormalizedEmail", u0."NormalizedUserName", u0."PasswordHash", u0."PhoneNumber", u0."PhoneNumberConfirmed", u0."RefreshToken", u0."RefreshTokenExpiresAt", u0."Role", u0."SecurityStamp", u0."Specialisation", u0."TwoFactorEnabled", u0."UpdatedAt", u0."UserName", r1."Capacity", r1."CreatedAt", r1."CreatedBy", r1."Equipment", r1."IsActive", r1."IsDeleted", r1."Location", r1."Name", r1."Notes", r1."UpdatedAt", r1."UpdatedBy", r3."ActCount", r3."ApproximateDurationMinutes", r3."Composer", r3."CreatedAt", r3."CreatedBy", r3."Genre", r3."IsActive", r3."IsDeleted", r3."Librettist", r3."Notes", r3."PremiereDate", r3."Title", r3."UpdatedAt", r3."UpdatedBy"
+FROM "Rehearsals" AS r
+INNER JOIN (
+    SELECT u."Id", u."AccessFailedCount", u."ConcurrencyStamp", u."CreatedAt", u."DeviceToken", u."Email", u."EmailConfirmed", u."FirstName", u."IsActive", u."IsDeleted", u."IsFirstLogin", u."LastName", u."LockoutEnabled", u."LockoutEnd", u."NormalizedEmail", u."NormalizedUserName", u."PasswordHash", u."PhoneNumber", u."PhoneNumberConfirmed", u."RefreshToken", u."RefreshTokenExpiresAt", u."Role", u."SecurityStamp", u."Specialisation", u."TwoFactorEnabled", u."UpdatedAt", u."UserName"
+    FROM "Users" AS u
+    WHERE NOT (u."IsDeleted")
+) AS u0 ON r."ConductorId" = u0."Id"
+INNER JOIN (
+    SELECT r0."Id", r0."Capacity", r0."CreatedAt", r0."CreatedBy", r0."Equipment", r0."IsActive", r0."IsDeleted", r0."Location", r0."Name", r0."Notes", r0."UpdatedAt", r0."UpdatedBy"
+    FROM "Rooms" AS r0
+    WHERE NOT (r0."IsDeleted")
+) AS r1 ON r."RoomId" = r1."Id"
+INNER JOIN (
+    SELECT r2."Id", r2."ActCount", r2."ApproximateDurationMinutes", r2."Composer", r2."CreatedAt", r2."CreatedBy", r2."Genre", r2."IsActive", r2."IsDeleted", r2."Librettist", r2."Notes", r2."PremiereDate", r2."Title", r2."UpdatedAt", r2."UpdatedBy"
+    FROM "Repertoires" AS r2
+    WHERE NOT (r2."IsDeleted")
+) AS r3 ON r."RepertoireId" = r3."Id"
+LEFT JOIN (
+    SELECT r4."RehearsalId", r4."UserId", r4."AddedAt", r4."Attended", r4."Notes", r4."RepertoireRoleId", u2."Id", u2."AccessFailedCount", u2."ConcurrencyStamp", u2."CreatedAt", u2."DeviceToken", u2."Email", u2."EmailConfirmed", u2."FirstName", u2."IsActive", u2."IsDeleted", u2."IsFirstLogin", u2."LastName", u2."LockoutEnabled", u2."LockoutEnd", u2."NormalizedEmail", u2."NormalizedUserName", u2."PasswordHash", u2."PhoneNumber", u2."PhoneNumberConfirmed", u2."RefreshToken", u2."RefreshTokenExpiresAt", u2."Role", u2."SecurityStamp", u2."Specialisation", u2."TwoFactorEnabled", u2."UpdatedAt", u2."UserName"
+    FROM "RehearsalParticipants" AS r4
+    INNER JOIN (
+        SELECT u1."Id", u1."AccessFailedCount", u1."ConcurrencyStamp", u1."CreatedAt", u1."DeviceToken", u1."Email", u1."EmailConfirmed", u1."FirstName", u1."IsActive", u1."IsDeleted", u1."IsFirstLogin", u1."LastName", u1."LockoutEnabled", u1."LockoutEnd", u1."NormalizedEmail", u1."NormalizedUserName", u1."PasswordHash", u1."PhoneNumber", u1."PhoneNumberConfirmed", u1."RefreshToken", u1."RefreshTokenExpiresAt", u1."Role", u1."SecurityStamp", u1."Specialisation", u1."TwoFactorEnabled", u1."UpdatedAt", u1."UserName"
+        FROM "Users" AS u1
+        WHERE NOT (u1."IsDeleted")
+    ) AS u2 ON r4."UserId" = u2."Id"
+) AS s ON r."Id" = s."RehearsalId"
+WHERE NOT (r."IsDeleted") AND r."Status" = 2 AND NOT (r."IsDeleted") AND r."StartTime" >= @__windowStart_0 AND r."StartTime" <= @__windowEnd_1
+ORDER BY r."Id", u0."Id", r1."Id", r3."Id", s."RehearsalId", s."UserId"
